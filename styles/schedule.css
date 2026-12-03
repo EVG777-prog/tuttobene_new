@@ -8,7 +8,7 @@
   text-align: center;
 }
 .schedule-head h2 {
-  color: #000;
+  color: var(--onsurface);
   font-size: var(--text-3xl);
   font-weight: 500;
 }
@@ -68,7 +68,7 @@
 }
 .group-head h3 {
   margin: 0;
-  color: #000;
+  color: var(--onsurface);
   font-size: 25px;
   font-weight: 500;
 }
@@ -145,25 +145,25 @@
   height: 18px;
 } */
 .group-card.level-free {
-  --level-color: #61c5a9;
+  --level-color: #386e58;
 }
 .group-card.level-a1 {
-  --level-color: #26b2a7;
+  --level-color: #386e58;
 }
 .group-card.level-a2 {
-  --level-color: #207a73;
+  --level-color: #386e58;
 }
 .group-card.level-b1 {
-  --level-color: #426fe4;
+  --level-color: #1d1c5b;
 }
 .group-card.level-b2 {
-  --level-color: #2e52b8;
+  --level-color: #1d1c5b;
 }
 .group-card.level-c1 {
-  --level-color: #dc654a;
+  --level-color: #353535;
 }
 .group-card.level-c2 {
-  --level-color: #b94d3a;
+  --level-color: #353535;
 }
 
 .group-card .group-link,
@@ -262,7 +262,7 @@
   border-radius: 0 0 var(--radius-control) var(--radius-control);
 
   /* Убираем inset-костыли и оставляем только мягкую внешнюю тень */
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 20px rgba(37, 31, 31, 0.06);
 
   display: none;
   overflow: hidden;

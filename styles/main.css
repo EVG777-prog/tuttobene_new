@@ -1,30 +1,32 @@
 :root {
-  --main: #05499d;
-  --accent: #fde402;
-  --onsurface: #000000;
-  --grey-dark: #535353;
+  --main: #1d1c5b;
+  --accent: #386e58;
+  --onsurface: #251f1f;
+  --grey-dark: #353535;
   --grey-medium: #9c9c9c;
-  --grey-light: #eceefb;
-  --page-bg: #efefef;
-  --strock: #e2e2e2;
+  --grey-light: #f7f7f7;
+  --page-bg: #ffe8d0;
+  --strock: #ededed;
   --white: #ffffff;
-  --black-20: rgb(0 0 0 / 20%);
+  --black-20: rgb(37 31 31 / 20%);
   --radius-xl: 36px;
   --radius-lg: 24px;
   --radius-md: 16px;
   --radius-sm: 10px;
-  --radius-control: 16px;
+  --radius-control: 100px;
   --wrap: 1440px;
   --card-w: 416px;
-  --shadow-soft: 0 20px 40px -24px rgba(0, 0, 0, 0.18);
+  --shadow-soft: 0 20px 40px -24px rgba(37, 31, 31, 0.18);
 
   /* ---------- Typography scale ---------- */
-  --font-headline: 'Merriweather', Georgia, serif;
-  --font-body: 'Roboto Condensed', Arial, sans-serif;
+  /* e-Ukraine by Dmytro Rastvortsev (Fedoriv), licensed CC BY 4.0. */
+  --font-headline: 'Inter', Arial, sans-serif;
+  --font-body: 'e-Ukraine', Arial, sans-serif;
+  --font-graphic: 'Caveat', cursive;
 
-  --text-4xl: 56px; /* Headline 1 */
+  --text-4xl: 88px; /* Headline 1 */
   --text-3xl: 40px; /* Headline 2 */
-  --text-2xl: 25px; /* Headline 3 */
+  --text-2xl: 24px; /* Headline 3 */
   --text-h4: 24px; /* Headline 4 */
   --text-xl: 20px; /* Button */
   --text-lg: 18px; /* Body */
@@ -45,6 +47,7 @@ body {
   margin: 0;
   padding: 110px 40px 40px;
   font-family: var(--font-body);
+  font-weight: 100;
   font-size: var(--text-lg);
   line-height: normal;
   color: var(--grey-dark);
@@ -74,18 +77,18 @@ h2,
 h3,
 h4 {
   font-family: var(--font-headline);
-  font-weight: 500;
+  font-weight: 400;
   margin: 0;
   color: var(--main);
 }
 h1 {
   font-size: var(--text-4xl);
-  line-height: 64px;
+  line-height: 1;
   letter-spacing: 0.01em;
 }
 h2 {
   font-size: var(--text-3xl);
-  line-height: 48px;
+  line-height: 1.1;
   letter-spacing: 0.01em;
 }
 h3 {
@@ -122,7 +125,7 @@ section {
   box-sizing: border-box;
   font-family: var(--font-headline);
   font-weight: 500;
-  font-size: 20px;
+  font-size: var(--text-xl);
   letter-spacing: 0.01em;
   border: none;
   white-space: nowrap;
@@ -134,20 +137,25 @@ section {
 .btn:hover {
   transform: translateY(-1px);
 }
-.btn-orange,
+.btn-orange {
+  background: var(--accent);
+  color: var(--white);
+}
+.btn-orange:hover {
+  background: var(--main);
+  color: var(--white);
+}
 .btn-teal {
   background: var(--main);
   color: var(--white);
 }
-.btn-orange:hover {
-  color: var(--accent);
-}
 .btn-teal:hover {
-  opacity: 0.5;
+  background: var(--accent);
+  opacity: 1;
 }
 .btn-sm {
   padding: 10px 24px 12px;
-  font-size: 20px;
+  font-size: var(--text-xl);
 }
 
 /* ---------- decorative blobs ---------- */
@@ -215,8 +223,8 @@ section {
 }
 
 .site-header .header-inner > .brand {
-  width: 67px;
-  flex: 0 0 67px;
+  width: 64px;
+  flex: 0 0 64px;
   margin-left: 10px;
 }
 
@@ -484,7 +492,7 @@ body.menu-open {
 .footer-brand .brand {
   display: block;
   padding-left: 0;
-  width: 93px;
+  width: 64px;
   height: 64px;
 }
 .footer-brand .brand img {
@@ -670,10 +678,10 @@ body.menu-open {
 
 @media (max-width: 760px) {
   :root {
-    --text-4xl: 24px;
-    --text-3xl: 22px;
-    --text-2xl: 20px;
-    --text-h4: 20px;
+    --text-4xl: 36px;
+    --text-3xl: 24px;
+    --text-2xl: 18px;
+    --text-h4: 18px;
     --text-xl: 18px;
     --text-lg: 16px;
     --text-md: 12px;
@@ -692,16 +700,16 @@ body.menu-open {
   }
 
   h2 {
-    font-size: 22px;
+    font-size: var(--text-3xl);
     line-height: normal;
   }
 
   h3 {
-    font-size: 20px;
+    font-size: var(--text-2xl);
   }
 
   h4 {
-    font-size: 20px;
+    font-size: var(--text-h4);
   }
 
   .btn {

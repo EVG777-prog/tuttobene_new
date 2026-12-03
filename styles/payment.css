@@ -68,7 +68,7 @@
   transform: rotate(-45deg) scale(1);
 }
 .payment-discount input:focus-visible {
-  outline: 3px solid rgb(5 73 157 / 25%);
+  outline: 3px solid rgb(29 28 91 / 25%);
   outline-offset: 3px;
 }
 

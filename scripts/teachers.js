@@ -3,7 +3,7 @@ const teachersContainer = document.querySelector('.teachers-grid');
 document.addEventListener('DOMContentLoaded', async () => {
   if (!teachersContainer) return;
 
-  const teachers = await getTeachers('Французька');
+  const teachers = await getTeachers('Італійська');
   if (!teachers.length) {
     document.querySelector('.teachers')?.setAttribute('hidden', '');
     return;
@@ -36,9 +36,12 @@ function showTeachers(teachers) {
       const photo = document.createElement('div');
       photo.className = 'teacher-photo';
       const image = document.createElement('img');
+      const photoName = teacher.photo
+        .replace(/\.(webp|jpe?g|png)$/i, '')
+        .replace(/^teacher_[a-z]+_/i, 'teacher_italian_');
       image.src = /^https?:\/\//i.test(teacher.photo)
         ? teacher.photo
-        : `assets/teachers/${teacher.photo.replace(/\.webp$/i, '')}.webp`;
+        : `assets/teachers/${photoName}.webp`;
       image.alt = teacher.name ? `Photo of ${teacher.name}` : 'Teacher photo';
       image.loading = 'lazy';
       photo.append(image);

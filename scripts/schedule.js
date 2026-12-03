@@ -195,6 +195,7 @@ function scheduleRenderGroupCards() {
   domGrid.innerHTML = filtered
     .map((row) => {
       const title = row.groupNumber ? `Група ${row.groupNumber}` : 'Група';
+      const encodedGroup = encodeURIComponent(title);
 
       // Деструктуризация классов бейджа и карты из единого словаря
       const { badge: badgeClass = 'status-a', card: cardClass = 'level-a1' } =
@@ -231,7 +232,7 @@ function scheduleRenderGroupCards() {
             <li>${CARD_BULLET_ICON}Викладач: <b>${row.teacher}</b> ${teacherVideoIcon}</li>
             <li>${CARD_BULLET_ICON}Вартість: &nbsp;<b>${priceLine}</b></li>
           </ul>
-          <a href="#booking" class="group-link">
+          <a href="#booking" class="group-link" data-booking-group="${encodedGroup}">
             Записатись
           </a>
           </div>
@@ -308,9 +309,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   const [lessons, rates, teachers] = await Promise.all([
-    getLessons('Французька'),
+    getLessons('Італійська'),
     getRates(),
-    getTeachers('Французька'),
+    getTeachers('Італійська'),
   ]);
 
   // Индексация rates и teachers в Map для мгновенного поиска O(1)

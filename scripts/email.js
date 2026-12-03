@@ -48,8 +48,11 @@ document.addEventListener('DOMContentLoaded', () => {
     return sendEmail({
       name: data.name,
       telegram: data.telegram,
+      phone: data.phone || '',
       experience: data.experience,
-      language: 'French',
+      format: data.format,
+      group: data.group || '',
+      language: 'Італійська',
     });
   }
 

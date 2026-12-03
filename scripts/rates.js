@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', async (event) => {
       },
       {
         src: 'assets/pictures/picture_rates_2.webp',
-        alt: 'Студенти займаються французькою на свіжому повітрі',
+        alt: 'Студенти займаються італійською на свіжому повітрі',
       },
     ];
 
@@ -62,31 +62,39 @@ document.addEventListener('DOMContentLoaded', async (event) => {
       rateElement.classList.add('rate-card');
       if (isFeatured) rateElement.classList.add('rate-card-featured');
 
-      const rateName = escapeHTML(rate.name);
+      const sourceName = String(rate.name ?? '').trim();
+      const displayName = /^Тариф\b/i.test(sourceName)
+        ? sourceName
+        : `Тариф “${sourceName}”`;
+      const rateName = escapeHTML(displayName);
       const rawDuration = String(rate.duration ?? '')
         .replace(/^\((.*)\)$/, '$1')
         .replace(/\*\*/g, '')
         .trim()
         .replace(/[.。]\s*$/, '');
       const quantity = String(rate.quantity ?? '').trim();
-      const description = [
-        quantity ? `${quantity} уроків` : '',
-        rawDuration ? `(${rawDuration})` : '',
-      ]
-        .filter(Boolean)
-        .join(' ');
-      const isPair = String(rate.name ?? '').includes('Удвох');
-      const formattedDescription = `${description}${isPair ? ', ціна за 2 учнів' : ''}`;
+      const description = rawDuration || (quantity ? `${quantity} уроків` : '');
+      const formattedDescription = description;
       const safeDescription = escapeHTML(formattedDescription);
       const price = escapeHTML(rate.price);
-      const sourceName = String(rate.name ?? '');
       const formatLabel = getFormatLabel(sourceName);
       const isIndividual =
         sourceName.includes('Індивідуальні заняття') ||
         formatLabel.includes('Індивідуальні заняття');
       const formatIcon = isIndividual
-        ? 'assets/icons/icon_list_bullet_cruaissan.svg'
+        ? 'assets/icons/icon_list_bullet_cornetto.svg'
         : 'assets/icons/icon_list_bullet.svg';
+      const detailItems = Array.isArray(rate.details)
+        ? rate.details
+            .map((detail) => String(detail ?? '').trim())
+            .filter(Boolean)
+        : [];
+      const detailsMarkup = detailItems
+        .map(
+          (detail) =>
+            `<li><img src="${formatIcon}" alt="" aria-hidden="true" />${escapeHTML(detail)}</li>`
+        )
+        .join('');
       const photo = featuredPhotos[index];
       const photoMarkup = photo
         ? `<div class="rate-card-photo"><img src="${photo.src}" alt="${photo.alt}" loading="lazy" /></div>`
@@ -98,6 +106,7 @@ document.addEventListener('DOMContentLoaded', async (event) => {
                 <div class="rate-format"><img src="${formatIcon}" alt="" aria-hidden="true" />${formatLabel}</div>
                 <h3>${rateName}</h3>
                 <div class="freq">${safeDescription}</div>
+                ${detailsMarkup ? `<ul class="rate-details">${detailsMarkup}</ul>` : ''}
                 <div class="rate-card-footer">
                   <div class="price">${price} грн</div>
                   <a href="#booking" class="btn btn-teal">Записатись</a>

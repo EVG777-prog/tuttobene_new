@@ -64,9 +64,6 @@ function getTeachersArray(data) {
 async function getLessons(pageTitle) {
   let pageSheet;
   switch (pageTitle) {
-    case 'Французька':
-      pageSheet = 'French_lessons';
-      break;
     case 'Іспанська':
       pageSheet = 'Spanish_lessons';
       break;
@@ -126,9 +123,6 @@ async function getRates() {
 async function getTeachers(pageTitle) {
   let pageSheet;
   switch (pageTitle) {
-    case 'Французька':
-      pageSheet = 'French_teachers';
-      break;
     case 'Іспанська':
       pageSheet = 'Spanish_teachers';
       break;

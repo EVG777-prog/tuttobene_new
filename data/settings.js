@@ -2,7 +2,7 @@
 const GOOGLE_DOCS_API = `AIzaSyCrotry1_Z4j84WCDjqntaMspOsBy8WuuM`;
 const SHEET_ID = `1pajsXnEXNPkL53da424YrCWIwZVIQiGPM27ftzG2o2w`;
 const MONO_TOKEN = 'mRGb1l9pB2MKb8l0tXkdfxg';
-const REDIRECT_URL = 'https://iledefrance.com.ua/';
+const REDIRECT_URL = 'https://tuttobene.net.ua/';
 
 const EMAILJS_PUBLIC_KEY = `9NrzRKhONto4fFaOO`; // LOCAL
 const EMAILJS_SERVICE_ID = `service_z6p96ae`; // LOCAL
