@@ -492,8 +492,8 @@ body.menu-open {
 .footer-brand .brand {
   display: block;
   padding-left: 0;
-  width: 64px;
-  height: 64px;
+  width: 143px;
+  height: 36px;
 }
 .footer-brand .brand img {
   width: 100%;
@@ -550,6 +550,9 @@ body.menu-open {
 }
 .footer-contacts .icon-row .icon-btn {
   flex-shrink: 0;
+}
+.footer-contacts .icon-row .icon-btn img {
+  filter: brightness(0) invert(1);
 }
 .footer-email {
   display: inline-block;
@@ -782,8 +785,8 @@ body.menu-open {
   }
 
   .footer-brand .brand {
-    width: 93px;
-    height: 64px;
+    width: 143px;
+    height: 36px;
   }
 
   .footer-tagline {

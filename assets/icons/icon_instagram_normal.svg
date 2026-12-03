@@ -1,6 +1,10 @@
-<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M0 16C0 7.16344 7.16344 0 16 0H24C32.8366 0 40 7.16344 40 16V24C40 32.8366 32.8366 40 24 40H16C7.16344 40 0 32.8366 0 24V16Z" fill="#1D1C5B"/>
-<path d="M17 30H23C28 30 30 28 30 23V17C30 12 28 10 23 10H17C12 10 10 12 10 17V23C10 28 12 30 17 30Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-<path d="M23.5 20C23.5 21.933 21.933 23.5 20 23.5C18.067 23.5 16.5 21.933 16.5 20C16.5 18.067 18.067 16.5 20 16.5C21.933 16.5 23.5 18.067 23.5 20Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-<path d="M25.6361 15H25.6477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <mask id="instagram-cutouts" maskUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="white" />
+      <circle cx="12" cy="12" r="3.5" fill="none" stroke="black" stroke-width="1.5" />
+      <circle cx="17.64" cy="7" r="1" fill="black" />
+    </mask>
+  </defs>
+  <path d="M9 22H15C20 22 22 20 22 15V9C22 4 20 2 15 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22Z" fill="#1D1C5B" mask="url(#instagram-cutouts)" />
 </svg>

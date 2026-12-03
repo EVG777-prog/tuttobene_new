@@ -2605,10 +2605,6 @@
   background: transparent;
 }
 
-.home-page .footer-contacts .icon-btn img {
-  filter: brightness(0) invert(1);
-}
-
 .home-page .footer-cta-wrap .btn {
   background: var(--accent);
 }
