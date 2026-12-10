@@ -1,7 +1,7 @@
 const reviewsGrid = document.querySelector('.reviews-grid');
 
 if (reviewsGrid) {
-  reviews.forEach(({ name, review, avatar }) => {
+  reviews.forEach(({ name, level, review, avatar }) => {
     const card = document.createElement('article');
     card.className = 'review-card';
 
@@ -28,7 +28,11 @@ if (reviewsGrid) {
     authorName.className = 'review-name';
     authorName.textContent = name;
 
-    authorDetails.append(authorName);
+    const authorLevel = document.createElement('p');
+    authorLevel.className = 'review-level';
+    authorLevel.textContent = `Навчається на рівні ${level}`;
+
+    authorDetails.append(authorName, authorLevel);
     author.append(avatarElement, authorDetails);
     card.append(decoration, text, author);
     reviewsGrid.append(card);

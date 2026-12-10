@@ -1,8 +1,18 @@
 /* ================= REVIEWS PAGE ================= */
+body.home-chrome {
+  background: var(--grey-light);
+}
+
+.reviews-page {
+  padding-top: 64px;
+}
+
 .reviews-title {
   color: var(--onsurface);
   margin: 0 0 32px;
   text-align: center;
+  font-size: 40px;
+  line-height: 1.2;
 }
 .reviews-title .accent {
   color: var(--main);
@@ -20,38 +30,32 @@
   flex-direction: column;
   background: var(--white);
   border-radius: 36px;
-  padding: 40px;
+  padding: 24px;
+  min-height: 248px;
   position: relative;
   overflow: hidden;
 }
 .review-card::before {
-  content: '';
-  position: absolute;
-  inset: 16px;
-  z-index: 0;
-  background: var(--grey-light);
-  border-radius: 24px;
+  content: none;
 }
 .review-card .blob {
-  top: 16px !important;
-  right: -2px !important;
-  bottom: auto !important;
-  width: 140px;
-  height: 72px;
+  display: none;
 }
 
 .review-text {
-  font-size: var(--text-md);
-  line-height: 1.3;
+  font-size: 16px;
+  line-height: 1.2;
   color: var(--grey-dark);
   position: relative;
   z-index: 2;
-  margin: 0;
+  margin: 0 0 12px;
 }
 
 .review-author {
-  order: -1;
-  margin: 0 0 16px;
+  order: 0;
+  margin: auto 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--strock);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -61,7 +65,7 @@
 .review-avatar {
   width: 64px;
   height: 64px;
-  border-radius: 12px;
+  border-radius: 50%;
   background-size: cover;
   background-position: center;
   background-color: transparent;
@@ -69,16 +73,20 @@
 }
 .review-name {
   color: var(--onsurface);
-  margin-bottom: 4px;
+  margin-bottom: 0;
+  font-size: 24px;
+  line-height: 1.2;
 }
 .review-level {
-  font-size: var(--text-md);
+  font-size: 16px;
+  line-height: 1.3;
   color: var(--grey-dark);
+  margin: 4px 0 0;
 }
 
 /* ================= GOOGLE BADGE ================= */
 .google-badge {
-  margin: 24px auto 0;
+  margin: 32px auto 0;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -150,39 +158,26 @@
 
   .review-card {
     border-radius: 32px;
-    padding: 28px;
+    padding: 20px;
+    min-height: 0;
     flex: 0 0 83%;
     scroll-snap-align: start;
     scroll-snap-stop: always;
     scroll-margin-inline: 0;
   }
-  .review-card::before {
-    inset: 12px;
-    border-radius: 24px;
-  }
-  .review-card .blob {
-    top: 8px !important;
-    right: -10px !important;
-    width: 112px;
-    height: 58px;
-  }
-
   .review-text {
-    font-size: var(--text-md);
+    font-size: 16px;
   }
 
-  .review-author {
-    margin-bottom: 12px;
-  }
   .review-avatar {
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
   }
   .review-name {
     margin-bottom: 4px;
   }
   .review-level {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   /* ================= GOOGLE BADGE ================= */
@@ -192,4 +187,8 @@
   .google-badge .count {
     font-size: var(--text-md);
   }
+}
+
+body.home-chrome {
+  padding-top: 90px;
 }
