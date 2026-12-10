@@ -549,9 +549,14 @@ body.menu-open {
   margin: 16px 0 0;
 }
 .footer-contacts .icon-row .icon-btn {
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
 }
 .footer-contacts .icon-row .icon-btn img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
   filter: brightness(0) invert(1);
 }
 .footer-email {
@@ -573,7 +578,7 @@ body.menu-open {
 .footer-divider {
   height: 1px;
   background: var(--main);
-  margin: 14px 0;
+  margin: 24px 0 0;
 }
 .footer-bottom {
   display: flex;
@@ -818,7 +823,7 @@ body.menu-open {
   }
 
   .footer-divider {
-    margin: 24px 0;
+    margin: 24px 0 0;
   }
 
   .footer-bottom {
@@ -856,16 +861,16 @@ body.menu-open {
 
 /* Match the homepage header and footer on secondary pages. */
 .home-chrome .site-header {
-  top: 36px;
+  top: 40px;
   left: 40px;
   right: 40px;
 }
 
 .home-chrome .header-inner {
   max-width: 1528px;
-  height: 64px;
+  height: 48px;
   padding: 0;
-  gap: 20px;
+  gap: 32px;
   background: transparent;
   border-radius: 0;
 }
@@ -878,8 +883,8 @@ body.menu-open {
 
 .home-chrome .site-header .header-inner > .brand {
   display: block;
-  width: 160px;
-  flex: 0 0 160px;
+  width: 143px;
+  flex: 0 0 143px;
   height: auto;
   margin: 0;
 }
@@ -887,27 +892,29 @@ body.menu-open {
 .home-chrome .main-nav {
   flex: 1 1 auto;
   justify-content: center;
-  gap: clamp(18px, 2.4vw, 40px);
+  gap: 32px;
+  row-gap: 4px;
 }
 
 .home-chrome .main-nav a {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 400;
+  letter-spacing: 0.01em;
 }
 
 .home-chrome .header-actions {
   flex: 0 0 auto;
-  gap: 16px;
+  gap: 24px;
 }
 
 .home-chrome .header-actions .icon-row {
   gap: 12px;
-  margin-right: 8px;
+  margin-right: 0;
 }
 
 .home-chrome .header-actions .icon-btn {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   color: var(--main);
   background: transparent;
 }
@@ -919,23 +926,28 @@ body.menu-open {
 }
 
 .home-chrome .pay-pill {
-  height: 54px;
-  padding: 8px 22px;
-  border: 1.5px solid var(--accent);
+  height: 48px;
+  gap: 8px;
+  padding: 0 24px;
+  border: 1px solid var(--accent);
   color: var(--accent);
   background: transparent;
   font-size: 20px;
 }
 
 .home-chrome .pay-pill img {
-  width: 30px;
-  height: 18px;
+  width: 56px;
+  height: 12px;
   object-fit: contain;
 }
 
+.home-chrome .header-actions > .pay-pill {
+  margin-right: -8px;
+}
+
 .home-chrome .header-actions > .btn-orange {
-  height: 54px;
-  padding: 10px 28px;
+  height: 48px;
+  padding: 12px 24px;
   font-size: 20px;
 }
 
@@ -977,12 +989,22 @@ body.menu-open {
   background: var(--accent);
 }
 
+.home-chrome .footer-cta-wrap .btn:hover {
+  background: var(--main);
+  color: var(--white);
+  transform: translateY(-1px);
+}
+
 .home-chrome .footer-divider {
   background: rgb(255 255 255 / 65%);
 }
 
 .home-chrome .footer-bottom {
   color: #aaa9c3;
+}
+
+.home-chrome .site-header.is-scrolled {
+  top: 0;
 }
 
 @media (min-width: 1100px) and (max-width: 1399px) {
@@ -995,7 +1017,7 @@ body.menu-open {
   }
 
   .home-chrome .main-nav a {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .home-chrome .header-actions {

@@ -1724,19 +1724,20 @@
 .home-page {
   --wrap: 1528px;
   background: #f7f7f7;
+  padding: 98px 40px 40px;
 }
 
 .home-page .site-header {
-  top: 36px;
+  top: 40px;
   left: 40px;
   right: 40px;
 }
 
 .home-page .header-inner {
   max-width: var(--wrap);
-  height: 64px;
+  height: 48px;
   padding: 0;
-  gap: 20px;
+  gap: 32px;
   background: transparent;
   border-radius: 0;
 }
@@ -1749,8 +1750,8 @@
 
 .home-page .site-header .header-inner > .brand {
   display: block;
-  width: 160px;
-  flex: 0 0 160px;
+  width: 143px;
+  flex: 0 0 143px;
   height: auto;
   margin: 0;
 }
@@ -1758,27 +1759,29 @@
 .home-page .main-nav {
   flex: 1 1 auto;
   justify-content: center;
-  gap: clamp(18px, 2.4vw, 40px);
+  gap: 32px;
+  row-gap: 4px;
 }
 
 .home-page .main-nav a {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 400;
+  letter-spacing: 0.01em;
 }
 
 .home-page .header-actions {
   flex: 0 0 auto;
-  gap: 16px;
+  gap: 24px;
 }
 
 .home-page .header-actions .icon-row {
   gap: 12px;
-  margin-right: 8px;
+  margin-right: 0;
 }
 
 .home-page .header-actions .icon-btn {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   color: var(--main);
   background: transparent;
 }
@@ -1790,23 +1793,28 @@
 }
 
 .home-page .pay-pill {
-  height: 54px;
-  padding: 8px 22px;
-  border: 1.5px solid var(--accent);
+  height: 48px;
+  gap: 8px;
+  padding: 0 24px;
+  border: 1px solid var(--accent);
   color: var(--accent);
   background: transparent;
   font-size: 20px;
 }
 
+.home-page .header-actions > .pay-pill {
+  margin-right: -8px;
+}
+
 .home-page .pay-pill img {
-  width: 30px;
-  height: 18px;
+  width: 56px;
+  height: 12px;
   object-fit: contain;
 }
 
 .home-page .header-actions > .btn-orange {
-  height: 54px;
-  padding: 10px 28px;
+  height: 48px;
+  padding: 12px 24px;
   font-size: 20px;
 }
 
@@ -1817,69 +1825,77 @@
 .home-page .intro-grid {
   max-width: var(--wrap);
   padding: 0;
-  grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
-  gap: 26px;
+  grid-template-columns: minmax(0, 2.057fr) minmax(0, 1fr);
+  gap: 24px;
   border-radius: 0;
   background: transparent;
 }
 
 .home-page .intro-card {
-  min-height: clamp(640px, 54vw, 840px);
-  padding: 44px;
+  height: 750px;
+  min-height: 750px;
+  padding: 40px;
   display: block;
-  border-radius: 36px;
+  border-radius: 32px;
   background: #ffe8d0;
 }
 
 .home-page .intro-decorations {
-  opacity: 0.26;
+  opacity: 1;
 }
 
 .home-page .intro-decoration-1 {
-  width: 160px;
-  left: -30px;
-  top: 0;
+  width: auto;
+  height: 162px;
+  left: 0;
+  top: 50px;
 }
 
 .home-page .intro-decoration-2 {
-  width: 180px;
+  width: 205px;
   left: auto;
-  right: 12%;
+  right: 100px;
   top: 0;
 }
 
 .home-page .intro-decoration-3 {
-  width: 170px;
-  right: 2%;
-  bottom: 10%;
+  width: 200px;
+  height: 200px;
+  right: 20px;
+  bottom: 130px;
 }
 
 .home-page .intro-decoration-4 {
-  width: 150px;
-  right: 24%;
+  width: 146px;
+  right: 200px;
   top: auto;
-  bottom: -10%;
+  bottom: 0;
 }
 
 .home-page .badge-pill {
-  min-height: 46px;
+  min-height: 40px;
+  height: 40px;
   margin: 0 0 clamp(68px, 7vw, 112px);
-  padding: 4px 18px 4px 4px;
-  gap: 10px;
-  border: 1px solid #8a8295;
-  border-radius: var(--radius-control);
+  padding: 4px 16px 4px 4px;
+  gap: 8px;
+  border: 0.5px solid #8a8295;
+  border-radius: 32px;
   background: transparent;
   box-shadow: none;
   color: #645d63;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .home-page .avatar-stack span {
-  width: 40px;
-  height: 40px;
-  margin-left: -10px;
+  width: 32px;
+  height: 32px;
+  margin-left: -12px;
   border: 1px solid #ffe8d0;
   border-radius: 50%;
+}
+
+.home-page .avatar-stack span:first-child {
+  margin-left: 0;
 }
 
 .home-page .intro-title {
@@ -1889,14 +1905,16 @@
   position: relative;
   z-index: 2;
   color: var(--onsurface);
-  font-size: clamp(62px, 6.2vw, 98px);
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  font-size: 88px;
+  line-height: 88px;
+  letter-spacing: 0.01em;
+  width: 731px;
+  max-width: 100%;
 }
 
-.home-page .intro-title span {
+.home-page .intro-title > span {
   color: var(--onsurface);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .home-page .intro-title .intro-title-green {
@@ -1904,28 +1922,39 @@
   font-style: italic;
 }
 
+.home-page .intro-title .intro-title-arrow {
+  display: inline-block;
+  width: 68px;
+  height: 58px;
+  color: var(--accent);
+  vertical-align: middle;
+}
+
 .home-page .intro-sub {
-  max-width: 840px;
-  margin: 20px 0 28px;
-  font-size: 21px;
-  line-height: 1.25;
+  max-width: 715px;
+  margin: 16px 0 32px;
+  font-size: 18px;
+  line-height: 1.22;
 }
 
 .home-page .feature-pills {
-  gap: 8px;
+  width: 100%;
+  max-width: 561px;
+  gap: 16px;
 }
 
 .home-page .feature-row {
-  gap: 8px 12px;
+  gap: 16px;
 }
 
 .home-page .feature-pill {
-  min-height: 40px;
-  padding: 7px 16px;
-  border-color: #8e8290;
+  min-height: 35px;
+  padding: 8px 16px;
+  border: 0.5px solid var(--main);
+  border-radius: 32px;
   gap: 8px;
   color: var(--main);
-  font-size: 18px;
+  font-size: 16px;
   white-space: nowrap;
 }
 
@@ -1935,19 +1964,20 @@
 }
 
 .home-page .intro-cta {
-  margin-top: 42px;
+  margin-top: 40px;
 }
 
 .home-page .intro-cta .btn {
-  height: 54px;
-  padding-inline: 28px;
-  font-size: 21px;
+  height: 48px;
+  padding: 12px 24px;
+  font-size: 20px;
 }
 
 .home-page .intro-photo {
-  min-height: clamp(640px, 54vw, 840px);
+  height: 750px;
+  min-height: 750px;
   overflow: hidden;
-  border-radius: 34px;
+  border-radius: 32px;
 }
 
 .home-page .intro-photo img {
@@ -1962,23 +1992,30 @@
 }
 
 .home-page .challenges {
-  max-width: 1160px;
+  max-width: 1204px;
   margin: 0 auto;
-  padding: 84px 0 0;
+  padding: 100px 0 0;
 }
 
 .home-page .challenges-story {
   position: relative;
   color: var(--onsurface);
-  font-size: clamp(20px, 1.8vw, 27px);
-  line-height: 1.8;
+  font-size: 24px;
+  height: 134px;
+  line-height: 50px;
   text-align: center;
+}
+
+.home-page .story-break {
+  display: block;
+  height: 16px;
+  line-height: 16px;
 }
 
 .home-page .story-photo {
   display: inline-block;
-  width: 82px;
-  height: 38px;
+  width: 70px;
+  height: 34px;
   margin: 0 6px;
   overflow: hidden;
   vertical-align: middle;
@@ -1998,7 +2035,7 @@
 .home-page .story-perfetto {
   position: absolute;
   top: -6px;
-  right: 3%;
+  right: -4%;
   padding: 9px 20px;
   transform: rotate(11deg);
   border-radius: var(--radius-control);
@@ -2010,13 +2047,13 @@
 }
 
 .home-page .why-us {
-  padding-top: 104px;
+  padding-top: 100px;
 }
 
 .home-page .why-title {
-  margin-bottom: 34px;
+  margin-bottom: 32px;
   color: var(--onsurface);
-  font-size: 42px;
+  font-size: 40px;
 }
 
 .home-page .why-title span {
@@ -2024,24 +2061,26 @@
 }
 
 .home-page .why-us-inner {
-  grid-template-columns: minmax(0, 2fr) minmax(0, 0.98fr);
-  gap: 26px;
+  grid-template-columns: minmax(0, 2.057fr) minmax(0, 1fr);
+  gap: 24px;
 }
 
 .home-page .why-grid {
   gap: 24px;
+  grid-template-rows: repeat(2, 173px);
+  margin-block: 5px;
 }
 
 .home-page .why-card {
   padding: 0;
-  border-radius: 34px;
+  border-radius: 24px;
   background: #ffe8d0;
 }
 
 .home-page .why-card-inner {
-  min-height: 190px;
-  padding: 26px;
-  border-radius: 34px;
+  min-height: 173px;
+  padding: 24px;
+  border-radius: 24px;
   background: transparent;
 }
 
@@ -2050,13 +2089,13 @@
 }
 
 .home-page .why-card h3 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   color: var(--onsurface);
-  font-size: 25px;
+  font-size: 24px;
 }
 
 .home-page .why-card p {
-  font-size: 19px;
+  font-size: 18px;
   line-height: 1.22;
 }
 
@@ -2065,9 +2104,10 @@
   width: 100%;
   max-width: none;
   min-width: 0;
-  min-height: 480px;
+  height: 380px;
+  min-height: 380px;
   padding: 0;
-  border-radius: 34px;
+  border-radius: 32px;
   background: transparent;
 }
 
@@ -2097,7 +2137,7 @@
 }
 
 .home-page .rates {
-  padding-top: 110px;
+  padding-top: 100px;
 }
 
 .home-page .rates-inner {
@@ -2109,7 +2149,7 @@
 
 .home-page .rates-head h2 {
   color: var(--onsurface);
-  font-size: 44px;
+  font-size: 40px;
 }
 
 .home-page .rates-head h2 span {
@@ -2118,6 +2158,9 @@
 
 .home-page .rates-pay-desktop,
 .home-page .rates-pay-mobile {
+  height: 48px;
+  padding: 12px 24px;
+  font-size: 20px;
   border-color: var(--accent);
   background: var(--accent);
   color: var(--white);
@@ -2138,17 +2181,17 @@
 }
 
 .home-page .rate-card {
-  min-height: 320px;
-  padding: 26px;
-  border-radius: 36px;
+  min-height: 336px;
+  padding: 24px;
+  border-radius: 32px;
   background: var(--white);
 }
 
 .home-page .rate-card-featured {
-  min-height: 390px;
-  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.45fr);
-  gap: 26px;
-  padding: 26px;
+  min-height: 348px;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px;
 }
 
 .home-page .rate-card:nth-child(-n + 2) {
@@ -2161,7 +2204,7 @@
 
 .home-page .rate-card-photo {
   min-height: 0;
-  border-radius: 22px;
+  border-radius: 16px;
 }
 
 .home-page .rate-card-photo img {
@@ -2173,28 +2216,28 @@
 }
 
 .home-page .rate-card h3 {
-  font-size: 26px;
+  font-size: 24px;
   line-height: 1.2;
 }
 
 .home-page .rate-card .freq {
-  margin-top: 7px;
-  font-size: 18px;
+  margin-top: 6px;
+  font-size: 16px;
 }
 
 .home-page .rate-details {
   display: grid;
-  gap: 8px;
-  margin-top: 20px;
+  gap: 16px;
+  margin-top: 22px;
 }
 
 .home-page .rate-details li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
   color: #686868;
   font-size: 18px;
-  line-height: 1.25;
+  line-height: 22px;
 }
 
 .home-page .rate-details img {
@@ -2205,11 +2248,11 @@
 }
 
 .home-page .rate-card-footer {
-  padding-top: 18px;
+  padding-top: 24px;
 }
 
 .home-page .rate-card .price {
-  font-size: 25px;
+  font-size: 24px;
 }
 
 .home-page .rate-card .btn {
@@ -2220,6 +2263,16 @@
   color: var(--accent);
 }
 
+.home-page .rate-card .btn:hover,
+.home-page .cert-card .btn:hover,
+.home-page .club-card .btn:hover,
+.home-page .footer-cta-wrap .btn:hover {
+  background: var(--main);
+  border-color: var(--main);
+  color: var(--white);
+  transform: translateY(-1px);
+}
+
 .home-page .rates-bonus {
   display: none;
 }
@@ -2228,6 +2281,7 @@
   max-width: 750px;
   margin: 20px auto 0;
   color: #707070;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -2236,18 +2290,19 @@
 }
 
 .home-page .teachers {
-  padding-top: 104px;
+  padding-top: 100px;
 }
 
 .home-page .teachers-inner {
-  padding: 30px;
-  border-radius: 36px;
+  padding: 24px;
+  border-radius: 32px;
   background: var(--main);
 }
 
 .home-page .teachers-head h2 {
   color: var(--white);
-  font-size: 42px;
+  font-size: 40px;
+  line-height: 48px;
 }
 
 .home-page .teachers-head h2 span {
@@ -2255,8 +2310,8 @@
 }
 
 .home-page .carousel-arrows button {
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
   border-color: rgb(255 255 255 / 82%);
   color: var(--white);
 }
@@ -2270,39 +2325,44 @@
 }
 
 .home-page .teachers-grid {
-  margin-top: 26px;
-  gap: 18px;
+  margin-top: 24px;
+  gap: 16px;
 }
 
 .home-page .teacher-card {
-  flex: 0 0 calc((100% - 18px) / 2);
-  min-height: 380px;
+  flex: 0 0 calc((100% - 16px) / 2);
+  min-height: 304px;
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(180px, 0.85fr);
+  grid-template-columns: minmax(0, 1fr) 213px;
   align-items: stretch;
-  gap: 18px;
-  padding: 18px;
-  border-radius: 28px;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 24px;
   background: #ffe8d0;
 }
 
 .home-page .teacher-info {
   grid-column: 1;
   grid-row: 1;
-  padding: 4px 0;
+  padding: 0;
 }
 
 .home-page .teacher-name {
-  font-size: 28px;
+  font-size: 24px;
 }
 
 .home-page .teacher-name .yt-icon {
-  flex-basis: 34px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--accent);
-  padding: 7px;
+  flex-basis: 40px;
+  width: 40px;
+  height: 40px;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
 }
 
 .home-page .teacher-name .yt-icon img {
@@ -2312,8 +2372,8 @@
 }
 
 .home-page .teacher-bio {
-  margin-top: 14px;
-  font-size: 19px;
+  margin-top: 12px;
+  font-size: 18px;
   line-height: 1.23;
 }
 
@@ -2323,24 +2383,25 @@
   height: 100%;
   min-height: 340px;
   aspect-ratio: auto;
-  border-radius: 22px;
+  border-radius: 16px;
 }
 
 .home-page .schedule {
-  padding-top: 104px;
+  padding-top: 100px;
+  padding-bottom: 6px;
 }
 
 .home-page .schedule-head h2 {
-  font-size: 42px;
+  font-size: 40px;
 }
 
 .home-page .schedule-head p {
-  margin-top: 14px;
-  font-size: 20px;
+  margin-top: 12px;
+  font-size: 18px;
 }
 
 .home-page .schedule-filters {
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .home-page .custom-select__button {
@@ -2367,19 +2428,19 @@
 
 .home-page .group-card {
   padding: 0;
-  border-radius: 34px;
+  border-radius: 32px;
   background: var(--white);
 }
 
 .home-page .group-card-inner {
-  min-height: 250px;
-  padding: 26px;
-  border-radius: 34px;
+  min-height: 257px;
+  padding: 24px;
+  border-radius: 32px;
   background: var(--white);
 }
 
 .home-page .group-head h3 {
-  font-size: 26px;
+  font-size: 24px;
 }
 
 .home-page .group-card.level-free {
@@ -2408,25 +2469,37 @@
 }
 
 .home-page .group-card .status-pill {
-  padding: 8px 14px;
+  padding: 8px 12px;
+  border-radius: 24px;
   background: var(--level-color);
   color: var(--white);
   font-weight: 400;
 }
 
 .home-page .group-rows {
-  margin-top: 20px;
-  margin-right: 0;
+  margin-top: 24px;
+  margin-right: -20px;
 }
 
 .home-page .group-rows li {
-  font-size: 17px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.home-page .group-rows .group-dot {
+  flex-basis: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.home-page .group-rows .yt-icon {
+  color: var(--accent);
 }
 
 .home-page .group-card .group-link {
   align-self: flex-start;
   width: fit-content;
-  min-height: 50px;
+  min-height: 48px;
   margin-top: auto;
   padding: 0 24px;
 }
@@ -2436,15 +2509,19 @@
 }
 
 .home-page .cert-grid {
+  display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 24px;
+  column-gap: 24px;
+  row-gap: 24px;
 }
 
 .home-page .cert-card {
-  min-height: 420px;
-  padding: 34px;
+  grid-column: 1;
+  min-width: 0;
+  min-height: 382px;
+  padding: 32px;
   justify-content: center;
-  border-radius: 36px;
+  border-radius: 32px;
   background: var(--main);
 }
 
@@ -2463,38 +2540,61 @@
 .home-page .cert-card h2,
 .home-page .cert-card h2 .accent {
   color: var(--white);
-  font-size: 42px;
+  font-size: 40px;
+  line-height: 48px;
 }
 
 .home-page .cert-card p,
 .home-page .cert-meta li {
+  margin-top: 0;
   color: #e0deef;
-  font-size: 19px;
-  line-height: 1.3;
+  font-size: 18px;
+  line-height: 1.22;
+}
+
+.home-page .cert-meta li + li {
+  margin-top: 8px;
+}
+
+.home-page .cert-meta li img {
+  filter: brightness(0) invert(1);
+}
+
+.home-page .cert-card p {
+  margin-top: 24px;
 }
 
 .home-page .cert-meta li b {
-  font-weight: 400;
+  font-weight: inherit;
 }
 
 .home-page .cert-card .btn {
-  margin-top: 26px;
+  margin-top: 24px;
+  height: 48px;
   background: var(--accent);
   color: var(--white);
+  padding: 12px 24px;
 }
 
 .home-page .cert-visual {
   min-width: 0;
   border: 0;
-  border-radius: 36px;
+  border-radius: 32px;
   background: transparent;
 }
 
 .home-page .cert-visual-desktop {
-  width: auto;
-  height: auto;
+  grid-column: 2;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
-  aspect-ratio: 1.75;
+  aspect-ratio: auto;
+  justify-self: stretch;
+}
+
+.home-page .cert-visual img {
+  border-radius: 24px;
 }
 
 .home-page .club {
@@ -2502,7 +2602,7 @@
 }
 
 .home-page .club-grid {
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.8fr);
+  grid-template-columns: minmax(0, 0.486fr) minmax(0, 1fr);
   gap: 24px;
   padding: 0;
   background: transparent;
@@ -2511,7 +2611,7 @@
 .home-page .club-photo {
   grid-column: 1;
   grid-row: 1;
-  min-height: 380px;
+  min-height: 403px;
   overflow: hidden;
   border-radius: 34px;
   background: transparent;
@@ -2531,16 +2631,17 @@
 .home-page .club-card {
   grid-column: 2;
   grid-row: 1;
-  min-height: 380px;
-  padding: 34px;
+  min-height: 403px;
+  padding: 32px;
   border-radius: 36px;
   background: #ffe8d0;
 }
 
 .home-page .club-card h2 {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
   color: var(--onsurface);
   font-size: 40px;
+  line-height: 48px;
 }
 
 .home-page .club-card h2 span {
@@ -2548,33 +2649,40 @@
 }
 
 .home-page .club-card > p {
-  margin: 14px 0;
-  font-size: 19px;
-  line-height: 1.28;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.22;
+}
+
+.home-page .club-card > p + p {
+  margin-top: 12px;
 }
 
 .home-page .club-tags {
-  gap: 12px;
-  margin: 16px 0 22px;
+  gap: 16px;
+  margin: 16px 0 24px;
 }
 
 .home-page .club-tags span {
   padding: 8px 16px;
-  border: 1px solid #94899a;
+  border: 0.5px solid var(--main);
+  border-radius: 32px;
   background: transparent;
   color: var(--main);
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .home-page .club-card .btn {
   width: auto;
+  height: 48px;
   margin-top: 0;
+  padding: 12px 24px;
   background: var(--accent);
   color: var(--white);
 }
 
 .home-page .site-footer {
-  padding-top: 104px;
+  padding-top: 100px;
 }
 
 .home-page .footer-inner {
@@ -2588,7 +2696,44 @@
 }
 
 .home-page .footer-panel {
-  padding: 30px 36px 24px;
+  padding: 32px;
+}
+
+.home-page .footer-top {
+  grid-template-columns: 236px 183px 132px minmax(0, 1fr);
+  gap: 100px;
+}
+
+.home-page .footer-tagline {
+  line-height: 22px;
+}
+
+.home-page .footer-col h5 {
+  margin-bottom: 16px;
+  font-size: 24px;
+  line-height: 29px;
+}
+
+.home-page .footer-links {
+  column-gap: 40px;
+  row-gap: 32px;
+}
+
+.home-page .footer-contacts .icon-row {
+  margin-top: 16px;
+}
+
+.home-page .footer-divider {
+  margin: 24px 0 0;
+}
+
+.home-page .footer-bottom {
+  padding-top: 24px;
+}
+
+.home-page .footer-cta-wrap .btn {
+  height: 48px;
+  padding: 12px 24px;
 }
 
 .home-page .footer-brand .brand img {
@@ -2617,6 +2762,10 @@
   color: #aaa9c3;
 }
 
+.home-page .site-header.is-scrolled {
+  top: 0;
+}
+
 @media (min-width: 1100px) and (max-width: 1399px) {
   .home-page .site-header .header-inner > .brand {
     display: none;
@@ -2627,7 +2776,7 @@
   }
 
   .home-page .main-nav a {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .home-page .header-actions {
@@ -2679,11 +2828,25 @@
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   }
 
+  .home-page .cert-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .home-page .cert-visual-desktop {
+    grid-column: 1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 553 / 336;
+  }
+
   .home-page .intro-card {
+    height: auto;
     min-height: 680px;
   }
 
   .home-page .intro-photo {
+    height: auto;
     min-height: 680px;
   }
 
@@ -2710,6 +2873,21 @@
   .home-page .why-card-inner {
     min-height: 180px;
     padding: 20px;
+  }
+
+  .home-page .why-grid {
+    grid-template-rows: repeat(2, minmax(180px, auto));
+    margin-block: 0;
+  }
+
+  .home-page .challenges-story {
+    height: auto;
+    line-height: 1.8;
+  }
+
+  .home-page .story-break {
+    height: auto;
+    line-height: inherit;
   }
 
   .home-page .why-card h3 {
@@ -2747,6 +2925,31 @@
   .home-page .cert-card h2,
   .home-page .cert-card h2 .accent {
     font-size: 32px;
+    line-height: 1.1;
+  }
+
+  .home-page .footer-top {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .home-page .footer-col h5 {
+    margin: 32px 0 16px;
+    font-size: var(--text-lg);
+    line-height: normal;
+  }
+
+  .home-page .footer-links {
+    column-gap: 20px;
+    row-gap: 10px;
+  }
+
+  .home-page .footer-divider {
+    margin: 24px 0 0;
+  }
+
+  .home-page .footer-bottom {
+    padding-top: 0;
   }
 }
 
@@ -2782,6 +2985,7 @@
   }
 
   .home-page .intro-card {
+    height: auto;
     min-height: 0;
     padding: 22px 18px;
     border-radius: 28px;
@@ -2853,6 +3057,7 @@
 
   .home-page .challenges-story {
     font-size: 17px;
+    height: auto;
     line-height: 1.8;
   }
 
@@ -2864,6 +3069,8 @@
 
   .home-page .story-break {
     display: block;
+    height: auto;
+    line-height: inherit;
   }
 
   .home-page .story-perfetto {
@@ -2900,6 +3107,7 @@
 
   .home-page .why-grid {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
     gap: 12px;
   }
 
@@ -2983,7 +3191,11 @@
   }
 
   .home-page .rate-details li {
-    font-size: 15px;
+    font-size: 18px;
+  }
+
+  .home-page .rate-card .freq {
+    font-size: 16px;
   }
 
   .home-page .rate-card-footer {
@@ -3012,6 +3224,11 @@
 
   .home-page .teachers-head {
     gap: 12px;
+  }
+
+  .home-page .teachers-head h2,
+  .home-page .club-card h2 {
+    line-height: 1.2;
   }
 
   .home-page .carousel-arrows {
@@ -3067,7 +3284,7 @@
 
   .home-page .cert-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 16px;
   }
 
   .home-page .cert-card {
@@ -3087,6 +3304,7 @@
   }
 
   .home-page .cert-visual-desktop {
+    grid-column: 1;
     aspect-ratio: 1.55;
     border-radius: 28px;
   }
@@ -3134,6 +3352,15 @@
 
   .home-page .footer-panel {
     padding: 20px;
+  }
+
+  .home-page .footer-col h5 {
+    font-size: var(--text-lg);
+    line-height: normal;
+  }
+
+  .home-page .footer-links {
+    gap: 24px;
   }
 
   .home-page .site-footer {

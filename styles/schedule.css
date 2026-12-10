@@ -138,7 +138,10 @@
   color: var(--white);
   position: relative;
   z-index: 2;
-  transition: transform 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 /* .group-link svg {
   width: 18px;
@@ -180,7 +183,8 @@
   color: var(--white);
 }
 .group-card .group-link:hover {
-  color: var(--accent);
+  background: var(--main);
+  color: var(--white);
   transform: translateY(-1px);
 }
 /* ================= CUSTOM SELECT ================= */

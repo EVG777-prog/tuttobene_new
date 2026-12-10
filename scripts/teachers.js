@@ -59,10 +59,12 @@ function showTeachers(teachers) {
       videoButton.className = 'yt-icon';
       videoButton.type = 'button';
       videoButton.setAttribute('aria-label', `Watch ${teacher.name} on YouTube`);
-      const icon = document.createElement('img');
-      icon.src = 'assets/icons/icon_youtube.svg';
-      icon.alt = '';
-      videoButton.append(icon);
+      videoButton.innerHTML = `
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path fill="currentColor" d="M0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24C5.37258 24 0 18.6274 0 12Z"/>
+          <path stroke="white" stroke-linecap="round" stroke-linejoin="round" d="M10.0002 18.6666H14.0002C17.3335 18.6666 18.6668 17.3333 18.6668 13.9999V9.99992C18.6668 6.66659 17.3335 5.33325 14.0002 5.33325H10.0002C6.66683 5.33325 5.3335 6.66659 5.3335 9.99992V13.9999C5.3335 17.3333 6.66683 18.6666 10.0002 18.6666Z"/>
+          <path stroke="white" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" d="M10.0669 12V11.0133C10.0669 9.73999 10.9669 9.22666 12.0669 9.85999L12.9202 10.3533L13.7736 10.8467C14.8736 11.48 14.8736 12.52 13.7736 13.1533L12.9202 13.6467L12.0669 14.14C10.9669 14.7733 10.0669 14.2533 10.0669 12.9867V12Z"/>
+        </svg>`;
       videoButton.addEventListener('click', () => showTeacherVideo(teacher.link));
       name.append(videoButton);
     }

@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', async (event) => {
       if (isFeatured) rateElement.classList.add('rate-card-featured');
 
       const sourceName = String(rate.name ?? '').trim();
-      const displayName = /^Тариф\b/i.test(sourceName)
+      const displayName = /^Тариф(?:\s|$)/iu.test(sourceName)
         ? sourceName
         : `Тариф “${sourceName}”`;
       const rateName = escapeHTML(displayName);
@@ -82,8 +82,9 @@ document.addEventListener('DOMContentLoaded', async (event) => {
         sourceName.includes('Індивідуальні заняття') ||
         formatLabel.includes('Індивідуальні заняття');
       const formatIcon = isIndividual
-        ? 'assets/icons/icon_list_bullet_cornetto.svg'
+        ? 'assets/icons/icon_list_bullet.svg'
         : 'assets/icons/icon_list_bullet.svg';
+      const detailIcon = 'assets/icons/icon_list_bullet_green.svg';
       const detailItems = Array.isArray(rate.details)
         ? rate.details
             .map((detail) => String(detail ?? '').trim())
@@ -92,7 +93,7 @@ document.addEventListener('DOMContentLoaded', async (event) => {
       const detailsMarkup = detailItems
         .map(
           (detail) =>
-            `<li><img src="${formatIcon}" alt="" aria-hidden="true" />${escapeHTML(detail)}</li>`
+            `<li><img src="${detailIcon}" alt="" aria-hidden="true" />${escapeHTML(detail)}</li>`
         )
         .join('');
       const photo = featuredPhotos[index];
