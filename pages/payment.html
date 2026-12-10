@@ -31,11 +31,11 @@
     />
     <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
     <link rel="stylesheet" href="../styles/main.css?v=footer-home-sync-20261210" />
-    <link rel="stylesheet" href="../styles/payment.css?v=italian-ui-20261202" />
+    <link rel="stylesheet" href="../styles/payment.css?v=payment-layout-20261210" />
     <link rel="stylesheet" href="../styles/booking-modal.css?v=italian-ui-20261202" />
     <link rel="stylesheet" href="../styles/floating-buttons.css?v=italian-ui-20261202" />
   </head>
-  <body class="home-chrome">
+  <body class="home-chrome payment-body">
     <!-- Google Tag Manager (noscript) -->
     <!-- prettier-ignore -->
     <noscript>
@@ -212,6 +212,10 @@
     <section class="payment-page">
       <div class="payment-head">
         <h2>Оплата</h2>
+        <label class="payment-note payment-discount">
+          <input id="package-discount" type="checkbox" />
+          <span>При оплаті трьох пакетів знижка 10%</span>
+        </label>
       </div>
 
       <div class="payment-grid">
@@ -305,10 +309,6 @@
           </div>
         </article>
       </div>
-      <label class="payment-note payment-discount">
-        <input id="package-discount" type="checkbox" />
-        <span>При оплаті трьох пакетів знижка 10%</span>
-      </label>
     </section>
 
     <!-- ================= FOOTER ================= -->
