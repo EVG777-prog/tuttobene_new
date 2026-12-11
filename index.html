@@ -280,7 +280,8 @@
               </span>
               <span class="feature-pill">
                 <img src="assets/icons/icon_list_bullet.svg" alt="" />
-                комунікативна методика
+                <span class="feature-label-desktop-only">комунікативна методика</span>
+                <span class="feature-label-mobile-only">багато комунікації</span>
               </span>
             </div>
             <div class="feature-row">
@@ -290,7 +291,8 @@
               </span>
               <span class="feature-pill">
                 <img src="assets/icons/icon_list_bullet.svg" alt="" />
-                живі заняття з викладачем
+                <span class="feature-label-desktop-only">живі заняття з викладачем</span>
+                <span class="feature-label-mobile-only">живі заняття</span>
               </span>
             </div>
           </div>
@@ -301,11 +303,17 @@
           </div>
         </div>
         <div class="intro-photo">
-          <img
-            class="intro-photo-image"
-            src="assets/pictures/picture_intro.webp"
-            alt="Квіткова вулиця в Італії"
-          />
+          <picture>
+            <source
+              media="(max-width: 760px)"
+              srcset="assets/pictures/picture_intro_mobile.webp"
+            />
+            <img
+              class="intro-photo-image"
+              src="assets/pictures/picture_intro.webp"
+              alt="Квіткова вулиця в Італії"
+            />
+          </picture>
         </div>
       </div>
     </section>
@@ -324,9 +332,13 @@
         <span class="story-photo story-photo-chat">
           <img src="assets/pictures/picture_challenges_2.png" alt="" />
         </span>
-        <span>Ми використовуємо живу комунікативну методику,</span>
-        <br class="story-break" />
-        <span>щоб ви почали говорити вже на першому</span>
+        <span class="challenges-copy-desktop"
+          >Ми&nbsp;використовуємо живу комунікативну методику,</span
+        >
+        <span class="challenges-copy-mobile"
+          >Ми&nbsp;використовуємо живу методику,</span
+        >
+        <span>щоб&nbsp;ви почали говорити вже на першому</span>
         <span class="story-photo story-photo-lesson">
           <img src="assets/pictures/picture_challenges_3.png" alt="" />
         </span>
@@ -400,6 +412,9 @@
             </div>
           </div>
         </div>
+        <span class="why-bellissimo why-bellissimo-mobile" aria-hidden="true"
+          >Bellissimo!</span
+        >
         <div class="why-photo">
           <img
             class="why-photo-image"
@@ -409,19 +424,13 @@
           <span class="why-bellissimo" aria-hidden="true">Bellissimo!</span>
         </div>
       </div>
-      <img
-        class="why-mobile-decoration"
-        src="assets/pictures/decorative-graphic_why-us_mobile.svg"
-        alt=""
-        aria-hidden="true"
-      />
     </section>
 
     <!-- ================= rates ================= -->
     <section class="rates" id="rates">
       <div class="rates-inner">
         <div class="rates-head">
-          <h2>Оберіть формат, який підійде саме вам</h2>
+          <h2>Оберіть формат, який<br class="rates-mobile-break" /> підійде саме вам</h2>
           <a href="pages/payment.html" class="btn btn-orange rates-pay-desktop"
             >Внести оплату</a
           >
@@ -522,6 +531,9 @@
         <div class="cert-card">
           <div class="cert-content">
             <h2><span class="accent">Подарункові сертифікати</span></h2>
+            <div class="cert-visual cert-visual-mobile">
+              <img src="assets/pictures/picture_certificate.webp" alt="Сертифікати" />
+            </div>
             <p>
               Сертифікат — це не просто подарунок, а можливість пізнавати інші
               культури, комунікувати з людьми з усього світу та обʼєднуватися
@@ -534,7 +546,7 @@
                   src="assets/icons/icon_list_bullet.svg"
                   alt="Позначка списку"
                 />
-                Вартість: &nbsp <b>дорівнює вартості обраного тарифу</b>
+                Вартість: &nbsp <b class="cert-price-value">дорівнює вартості обраного тарифу</b>
               </li>
               <li>
                 <img
@@ -569,10 +581,16 @@
     <section class="club">
       <div class="club-grid">
         <div class="club-photo">
-          <img
-            src="assets/pictures/picture_speaking-club.webp"
-            alt="Студенти спілкуються у розмовному клубі"
-          />
+          <picture>
+            <source
+              media="(max-width: 760px)"
+              srcset="assets/pictures/picture_speaking-club_mobile.webp"
+            />
+            <img
+              src="assets/pictures/picture_speaking-club.webp"
+              alt="Студенти спілкуються у розмовному клубі"
+            />
+          </picture>
         </div>
         <div class="club-card">
           <h2>Розмовний клуб</h2>
@@ -744,14 +762,16 @@
           <div class="booking-row">
             <div class="booking-field" data-field="name">
               <label for="booking-name"
-                >Ваше ім’я<span class="req">*</span></label
+                >Ваше ім&#8217;я<span class="req">*</span></label
               >
               <input
                 type="text"
                 id="booking-name"
                 name="name"
-                placeholder="Введіть ваше ім’я"
+                placeholder="Vladyslava"
                 required
+                pattern="^[A-Za-zÀ-ÖØ-öø-ÿŒœÆæА-Яа-яЁёЇїІіЄєҐґ'\-`’ʼ\s]+$"
+                title="Використовуйте лише літери, пробіли, апострофи та дефіси."
               />
             </div>
             <div class="booking-field" data-field="telegram">
@@ -762,7 +782,7 @@
                 type="text"
                 id="booking-telegram"
                 name="telegram"
-                placeholder="Введіть ваші контактні дані"
+                placeholder="Введіть номер телефону або @нікнейм"
                 required
               />
             </div>
@@ -770,18 +790,20 @@
           <div class="booking-row">
             <div class="booking-field" data-field="experience">
               <label for="booking-experience"
-                >Ви раніше вивчали італійську мову?<span class="req"
+                >Чи вивчали ви раніше італійську?<span class="req"
                   >*</span
                 ></label
               >
               <div class="booking-select-wrap">
                 <select id="booking-experience" name="experience" required>
-                  <option value="none" selected>Ні, потрібно з нуля</option>
-                  <option value="a1">Так, рівень A1</option>
-                  <option value="a2">Так, рівень A2</option>
-                  <option value="b1">Так, рівень B1</option>
-                  <option value="b2">Так, рівень B2</option>
-                  <option value="c1-plus">Так, рівень C1+</option>
+                  <option value="none" selected>
+                    Ні, планую вивчати з нуля
+                  </option>
+                  <option value="a1">Так, рівень А1</option>
+                  <option value="a2">Так, рівень А2</option>
+                  <option value="b1">Так, рівень В1</option>
+                  <option value="b2">Так, рівень В2</option>
+                  <option value="c1-plus">Так, рівень С1+</option>
                   <option value="unknown">Так, але не знаю свій рівень</option>
                 </select>
                 <svg
@@ -795,26 +817,26 @@
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </div>
+            </div>
             <div class="booking-field" data-field="format">
-              <label for="booking-format"
-                >Формат навчання<span class="req">*</span></label
+            <label for="booking-format"
+              >Формат занять<span class="req">*</span></label
+            >
+            <div class="booking-select-wrap">
+              <select id="booking-format" name="format" required>
+                <option value="mini-group">Мінігрупа</option>
+                <option value="individual">Індивідуальні заняття</option>
+              </select>
+              <svg
+                class="booking-select-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
               >
-              <div class="booking-select-wrap">
-                <select id="booking-format" name="format" required>
-                  <option value="mini-group">Мінігрупа</option>
-                  <option value="individual">Індивідуальні заняття</option>
-                </select>
-                <svg
-                  class="booking-select-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </div>
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </div>
             </div>
           </div>
@@ -824,11 +846,13 @@
               href="https://tuttobene.net.ua/offer-students.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              >Публічної оферти</a
             >
+              Публічної оферти
+            </a>
           </p>
+
           <button type="submit" class="btn btn-orange booking-submit">
-            Записатися на урок
+            Записатись на урок
           </button>
         </form>
       </div>

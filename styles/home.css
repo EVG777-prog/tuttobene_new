@@ -178,6 +178,9 @@
 .feature-label-mobile {
   display: none;
 }
+.feature-label-mobile-only {
+  display: none;
+}
 
 .intro-note {
   margin-top: 15px;
@@ -304,9 +307,6 @@
   padding: 100px 0 0;
   position: relative;
 }
-.why-mobile-decoration {
-  display: none;
-}
 .why-title {
   width: 100%;
   max-width: var(--wrap);
@@ -412,6 +412,9 @@
 }
 .rates-head h2 {
   color: var(--onsurface);
+}
+.rates-mobile-break {
+  display: none;
 }
 .rates-head h2 span {
   color: var(--main);
@@ -1093,6 +1096,14 @@
 }
 
 @media (max-width: 760px) {
+  .feature-label-desktop-only {
+    display: none;
+  }
+
+  .feature-label-mobile-only {
+    display: inline;
+  }
+
   .cert-grid {
     width: 100%;
     margin: 0;
@@ -1322,16 +1333,6 @@
     grid-template-columns: 1fr;
     gap: 12px;
     padding: 0;
-  }
-
-  .why-mobile-decoration {
-    display: block;
-    position: absolute;
-    right: 30px;
-    bottom: 30px;
-    width: 51px;
-    height: 51px;
-    pointer-events: none;
   }
 
   .why-grid {
@@ -2000,6 +2001,7 @@
 .home-page .challenges-story {
   position: relative;
   color: var(--onsurface);
+  font-family: var(--font-headline);
   font-size: 24px;
   height: 134px;
   line-height: 50px;
@@ -2010,6 +2012,10 @@
   display: block;
   height: 16px;
   line-height: 16px;
+}
+
+.home-page .challenges-copy-mobile {
+  display: none;
 }
 
 .home-page .story-photo {
@@ -2768,7 +2774,9 @@
 
 @media (min-width: 1100px) and (max-width: 1399px) {
   .home-page .site-header .header-inner > .brand {
-    display: none;
+    display: block;
+    width: 110px;
+    flex-basis: 110px;
   }
 
   .home-page .main-nav {
@@ -2780,7 +2788,7 @@
   }
 
   .home-page .header-actions {
-    gap: 8px;
+    gap: 24px;
   }
 
   .home-page .header-actions .btn {
@@ -2966,7 +2974,8 @@
 
   .home-page .header-inner {
     height: 52px;
-    background: var(--white);
+    padding-inline: 0;
+    background: transparent;
     border-radius: 18px;
   }
 
@@ -2979,9 +2988,31 @@
     padding-top: 12px;
   }
 
+  .home-page .intro-decoration-1 {
+    height: 81px;
+  }
+
+  .home-page .intro-decoration-2 {
+    width: 102.5px;
+    top: 260px;
+    right: -25px;
+  }
+
+  .home-page .intro-decoration-3 {
+    width: 80px;
+    height: 80px;
+    top: 66px;
+    right: 60px;
+    bottom: auto;
+  }
+
+  .home-page .intro-decoration-4 {
+    width: 73px;
+  }
+
   .home-page .intro-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 16px;
   }
 
   .home-page .intro-card {
@@ -2993,7 +3024,7 @@
 
   .home-page .badge-pill {
     min-height: 36px;
-    margin-bottom: 34px;
+    margin-bottom: 60px;
     padding-right: 12px;
     font-size: 15px;
   }
@@ -3004,8 +3035,13 @@
   }
 
   .home-page .intro-title {
-    font-size: clamp(38px, 9vw, 56px);
+    font-size: 36px;
     line-height: 1.06;
+  }
+
+  .home-page .intro-title .intro-title-arrow {
+    width: 27px;
+    height: 23px;
   }
 
   .home-page .intro-title span {
@@ -3013,7 +3049,8 @@
   }
 
   .home-page .intro-sub {
-    margin: 14px 0 18px;
+    margin: 8px 0 16px;
+    padding-right: 30px;
     font-size: 16px;
   }
 
@@ -3021,9 +3058,13 @@
     gap: 8px;
   }
 
+  .home-page .feature-pills {
+    gap: 8px;
+  }
+
   .home-page .feature-pill {
-    min-height: 34px;
-    padding: 6px 10px;
+    min-height: 0;
+    padding: 4px 12px;
     font-size: 12px;
     white-space: normal;
   }
@@ -3034,7 +3075,7 @@
   }
 
   .home-page .intro-cta {
-    margin-top: 24px;
+    margin-top: 20px;
   }
 
   .home-page .intro-cta .btn {
@@ -3044,11 +3085,13 @@
 
   .home-page .intro-photo {
     min-height: 0;
-    height: 480px;
+    height: 348px;
+    border-radius: 0;
   }
 
   .home-page .intro-photo img {
-    border-radius: 24px;
+    border-radius: 0;
+    object-position: center bottom;
   }
 
   .home-page .challenges {
@@ -3056,9 +3099,17 @@
   }
 
   .home-page .challenges-story {
-    font-size: 17px;
+    font-size: 18px;
     height: auto;
     line-height: 1.8;
+  }
+
+  .home-page .challenges-copy-desktop {
+    display: none;
+  }
+
+  .home-page .challenges-copy-mobile {
+    display: inline;
   }
 
   .home-page .story-photo {
@@ -3076,8 +3127,8 @@
   .home-page .story-perfetto {
     top: -28px;
     right: 0;
-    padding: 7px 12px;
-    font-size: 21px;
+    padding: 4px 12px;
+    font-size: 18px;
   }
 
   .home-page .why-us,
@@ -3093,7 +3144,7 @@
   .home-page .rates-head h2,
   .home-page .teachers-head h2,
   .home-page .schedule-head h2 {
-    font-size: 28px;
+    font-size: 24px;
   }
 
   .home-page .why-title {
@@ -3113,11 +3164,11 @@
 
   .home-page .why-card-inner {
     min-height: 0;
-    padding: 20px;
+    padding: 16px;
   }
 
   .home-page .why-card h3 {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .home-page .why-card p {
@@ -3125,7 +3176,7 @@
   }
 
   .home-page .why-photo {
-    height: 340px;
+    height: 290px;
     min-height: 0;
   }
 
@@ -3134,10 +3185,11 @@
   }
 
   .home-page .why-bellissimo {
-    top: 40%;
-    left: -3%;
-    padding: 8px 14px;
-    font-size: 22px;
+    top: -21px;
+    right: 0;
+    left: auto;
+    padding: 4px 11px;
+    font-size: 18px;
   }
 
   .home-page .rates-head {
@@ -3146,7 +3198,12 @@
   }
 
   .home-page .rates-head h2 {
-    text-align: left;
+    width: 100%;
+    text-align: center;
+  }
+
+  .home-page .rates-mobile-break {
+    display: block;
   }
 
   .home-page .rates-grid {
@@ -3167,10 +3224,11 @@
 
   .home-page .rate-card,
   .home-page .rate-card-featured {
-    width: min(86vw, 360px);
-    min-height: 330px;
-    flex: 0 0 min(86vw, 360px);
-    padding: 20px;
+    width: min(86vw, 320px);
+    max-width: 320px;
+    min-height: 0;
+    flex: 0 0 min(86vw, 320px);
+    padding: 16px;
     grid-template-columns: 1fr;
     gap: 12px;
     border-radius: 28px;
@@ -3181,8 +3239,12 @@
     display: none;
   }
 
+  .home-page .rate-card-content {
+    flex: 1;
+  }
+
   .home-page .rate-card h3 {
-    font-size: 22px;
+    font-size: 18px;
   }
 
   .home-page .rate-details {
@@ -3191,30 +3253,42 @@
   }
 
   .home-page .rate-details li {
-    font-size: 18px;
-  }
-
-  .home-page .rate-card .freq {
     font-size: 16px;
   }
 
+  .home-page .rate-card .freq {
+    font-size: 12px;
+  }
+
   .home-page .rate-card-footer {
+    margin-top: auto;
     gap: 8px;
     padding-top: 14px;
   }
 
   .home-page .rate-card .price {
-    font-size: 20px;
+    align-self: center;
+    margin-top: 0;
+    font-size: 18px;
   }
 
   .home-page .rate-card .btn {
-    min-height: 42px;
-    padding-inline: 16px;
-    font-size: 15px;
+    height: auto;
+    min-height: 0;
+    margin-top: 0;
+    width: 156px;
+    padding: 12px 24px;
+    border-radius: 40px;
+    font-size: 18px;
   }
 
   .home-page .rates-note {
     font-size: 12px;
+  }
+
+  .home-page .rates-note:not(.rates-note-mobile) {
+    display: block;
+    margin-top: 8px;
   }
 
   .home-page .teachers-inner {
@@ -3242,11 +3316,26 @@
 
   .home-page .teacher-card {
     flex-basis: 100%;
-    min-height: 320px;
-    grid-template-columns: minmax(0, 1.25fr) minmax(100px, 0.75fr);
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
     gap: 12px;
     padding: 14px;
     border-radius: 22px;
+  }
+
+  .home-page .teacher-photo {
+    width: 306px;
+    max-width: 100%;
+    height: 250px;
+    min-height: 0;
+    flex: 0 0 250px;
+    align-self: center;
+  }
+
+  .home-page .teacher-info {
+    flex: 0 0 auto;
+    padding-top: 0;
   }
 
   .home-page .teacher-name {
@@ -3270,16 +3359,59 @@
   }
 
   .home-page .schedule-head p {
+    margin: 4px 0 12px;
     font-size: 15px;
+  }
+
+  .home-page .custom-select__button,
+  .home-page .custom-select__option {
+    font-size: 12px;
+  }
+
+  .home-page .custom-select__button {
+    height: 40px;
+    padding: 8px 16px;
+  }
+
+  .home-page .schedule-filters {
+    margin-top: 0;
   }
 
   .home-page .schedule-grid {
     gap: 12px;
+    margin-top: 20px;
   }
 
   .home-page .group-card-inner {
-    min-height: 230px;
-    padding: 20px;
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .home-page .group-card .group-link {
+    width: 100%;
+    margin-top: 16px;
+    align-self: stretch;
+  }
+
+  .home-page .group-head h3 {
+    font-size: 18px;
+  }
+
+  .home-page .group-rows {
+    margin-top: 16px;
+  }
+
+  .home-page .group-card .status-pill {
+    font-size: 12px;
+  }
+
+  .home-page .group-rows li,
+  .home-page .group-rows .group-schedule-value {
+    font-size: 12px;
+  }
+
+  .home-page .group-rows li {
+    padding-bottom: 0;
   }
 
   .home-page .cert-grid {
@@ -3289,24 +3421,56 @@
 
   .home-page .cert-card {
     min-height: 0;
-    padding: 24px;
+    padding: 16px;
     border-radius: 28px;
   }
 
   .home-page .cert-card h2,
   .home-page .cert-card h2 .accent {
-    font-size: 28px;
+    font-size: 24px;
+  }
+
+  .home-page .cert-card h2 {
+    padding-bottom: 20px;
   }
 
   .home-page .cert-card p,
   .home-page .cert-meta li {
-    font-size: 15px;
+    font-size: 16px;
+  }
+
+  .home-page .cert-card p {
+    margin-top: 20px;
+  }
+
+  .home-page .cert-price-value {
+    padding-left: 12px;
+  }
+
+  .home-page .cert-card .btn {
+    font-size: 18px;
   }
 
   .home-page .cert-visual-desktop {
-    grid-column: 1;
-    aspect-ratio: 1.55;
-    border-radius: 28px;
+    display: none;
+  }
+
+  .home-page .cert-visual-mobile {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 553 / 336;
+    margin-top: 0;
+    padding: 0;
+    border-radius: 24px;
+  }
+
+  .home-page .cert-visual-mobile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
   }
 
   .home-page .club-grid {
@@ -3316,32 +3480,38 @@
 
   .home-page .club-card {
     grid-column: 1;
-    grid-row: 1;
+    grid-row: 2;
     min-height: 0;
-    padding: 22px;
+    padding: 16px;
     border-radius: 28px;
   }
 
   .home-page .club-card h2 {
     margin-bottom: 14px;
-    font-size: 28px;
+    font-size: 24px;
   }
 
   .home-page .club-card > p {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .home-page .club-tags {
     gap: 8px;
+    margin-bottom: 20px;
   }
 
   .home-page .club-tags span {
-    font-size: 13px;
+    font-size: 12px;
+  }
+
+  .home-page .club-card .btn {
+    width: 100%;
+    font-size: 18px;
   }
 
   .home-page .club-photo {
     grid-column: 1;
-    grid-row: 2;
+    grid-row: 1;
     min-height: 300px;
     border-radius: 24px;
   }
@@ -3351,12 +3521,33 @@
   }
 
   .home-page .footer-panel {
-    padding: 20px;
+    padding: 16px;
+  }
+
+  .home-page .footer-inner {
+    border-radius: 24px;
+  }
+
+  .home-page .footer-tagline {
+    font-size: 16px;
+  }
+
+  .home-page .footer-top {
+    gap: 32px;
   }
 
   .home-page .footer-col h5 {
+    margin-top: 0;
     font-size: var(--text-lg);
     line-height: normal;
+  }
+
+  .home-page .footer-divider {
+    margin: -8px 0 24px;
+  }
+
+  .home-page .footer-bottom {
+    gap: 32px;
   }
 
   .home-page .footer-links {

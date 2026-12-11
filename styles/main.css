@@ -368,23 +368,27 @@ section {
 }
 
 .mobile-menu-top {
-  background: var(--grey-light);
-  border-radius: 100px;
+  background: transparent;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 8px 16px 8px 8px;
+  justify-content: flex-end;
+  padding: 0;
   flex-shrink: 0;
 }
 .mobile-menu-brand {
   display: flex;
   align-items: center;
-  gap: 8px;
   height: 36px;
+  margin-right: auto;
+}
+.mobile-menu-brand span {
+  display: none;
 }
 .mobile-menu-logo-icon {
-  width: 100%;
-  height: 100%;
+  display: block;
+  width: 143px;
+  height: 36px;
+  object-fit: contain;
 }
 .mobile-menu-close {
   width: 24px;
@@ -439,6 +443,17 @@ section {
   align-items: center;
   gap: 12px;
   margin-bottom: 12px;
+}
+.mobile-menu-socials .icon-btn {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  color: var(--main);
+}
+.mobile-menu-socials .icon-btn img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }
 .mobile-menu-btn {
   width: 100%;
@@ -634,12 +649,6 @@ body.menu-open {
 }
 
 /* ================= RESPONSIVE ================= */
-@media (max-width: 1399px) {
-  .site-header .header-inner > .brand {
-    display: none;
-  }
-}
-
 @media (max-width: 1099px) {
   .site-header.is-scrolled {
     top: 0;
@@ -736,6 +745,11 @@ body.menu-open {
     top: 0;
     left: 16px;
     right: 16px;
+  }
+
+  .site-header .header-inner {
+    padding-inline: 0;
+    background: transparent;
   }
 
   .site-footer {
@@ -1042,7 +1056,9 @@ body.menu-open {
 
 @media (min-width: 1100px) and (max-width: 1399px) {
   .home-chrome .site-header .header-inner > .brand {
-    display: none;
+    display: block;
+    width: 110px;
+    flex-basis: 110px;
   }
 
   .home-chrome .main-nav {
@@ -1054,7 +1070,7 @@ body.menu-open {
   }
 
   .home-chrome .header-actions {
-    gap: 8px;
+    gap: 24px;
   }
 
   .home-chrome .header-actions .btn {
@@ -1109,8 +1125,14 @@ body.menu-open {
 
   .home-chrome .header-inner {
     height: 52px;
-    background: var(--white);
+    padding-inline: 0;
+    background: transparent;
     border-radius: 18px;
+  }
+
+  .home-chrome .site-header.is-scrolled .header-inner {
+    padding-inline: 0;
+    background: transparent;
   }
 
   .home-chrome .site-header .header-inner > .brand {
@@ -1119,7 +1141,31 @@ body.menu-open {
   }
 
   .home-chrome .footer-panel {
-    padding: 20px;
+    padding: 16px;
+  }
+
+  .home-chrome .footer-inner {
+    border-radius: 24px;
+  }
+
+  .home-chrome .footer-tagline {
+    font-size: 16px;
+  }
+
+  .home-chrome .footer-top {
+    gap: 32px;
+  }
+
+  .home-chrome .footer-col h5 {
+    margin-top: 0;
+  }
+
+  .home-chrome .footer-divider {
+    margin: -8px 0 24px;
+  }
+
+  .home-chrome .footer-bottom {
+    gap: 32px;
   }
 
   .home-chrome .footer-links {
