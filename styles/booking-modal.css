@@ -9,7 +9,7 @@
   -webkit-backdrop-filter: blur(8px);
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 0;
   overflow-y: auto;
 }
 .modal-overlay.is-open {
@@ -18,20 +18,11 @@
 
 .modal-booking {
   position: relative;
-  width: 100%;
+  width: fit-content;
   max-width: 1008px;
-  background: var(--white);
+  background: var(--page-bg);
   border-radius: 50px;
-  padding: 64px 69px 66px;
-  box-shadow: 0 28px 70px rgba(37, 31, 31, 0.24);
-}
-.modal-booking::before {
-  content: '';
-  position: absolute;
-  inset: 29px;
-  z-index: 0;
-  border-radius: 40px;
-  background: var(--grey-light);
+  padding: 32px;
 }
 .modal-booking > h3,
 .modal-booking > .booking-form,
@@ -40,17 +31,18 @@
   z-index: 1;
 }
 .modal-booking h3 {
-  font-size: 34px;
-  font-weight: 500;
+  font-size: 24px;
+  font-weight: 400;
   color: var(--onsurface);
   margin: 0 0 36px;
-  padding-right: 32px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .modal-close {
   position: absolute;
-  top: 48px;
-  right: 48px;
+  top: 32px;
+  right: 32px;
   z-index: 2;
   width: 32px;
   height: 32px;
@@ -72,6 +64,9 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  width: min(830px, calc(100vw - 64px));
+  max-width: 100%;
+  container-type: inline-size;
 }
 .booking-form[hidden] {
   display: none;
@@ -104,7 +99,7 @@
   margin: 0 0 8px;
   color: var(--onsurface);
   font-size: 24px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.25;
 }
 .booking-success-text {
@@ -116,14 +111,22 @@
 
 .booking-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 400px));
   gap: 30px;
+}
+
+@container (max-width: 829px) {
+  .booking-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .booking-field label {
   display: block;
   font-size: 18px;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--grey-dark);
   margin-bottom: 6px;
 }
@@ -133,19 +136,30 @@
 
 .booking-field input,
 .booking-select-wrap select {
-  width: 100%;
   height: 46px;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: 32px;
   background: var(--white);
   padding: 0 14px;
   font-family: inherit;
   font-size: 18px;
+  font-weight: 400;
   color: var(--grey-dark);
   outline: none;
   transition:
     border-color 0.15s ease,
     box-shadow 0.15s ease;
+}
+.booking-field input {
+  width: 100%;
+  max-width: 400px;
+}
+.booking-select-wrap {
+  width: 100%;
+  max-width: 400px;
+}
+.booking-select-wrap select {
+  width: 100%;
 }
 .booking-field input::placeholder {
   color: var(--grey-medium);
@@ -202,10 +216,12 @@
 }
 
 .booking-agreement {
+  max-width: 100%;
   margin: 8px 0 0;
   font-size: 16px;
   color: var(--grey-medium);
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .booking-agreement a {
   color: var(--main);
@@ -221,44 +237,42 @@
   border-radius: 18px;
   background: var(--main);
   color: var(--white);
-  font-size: 28px;
+  font-size: 18px;
+  font-weight: 400;
 }
 
 /* ================= RESPONSIVE ================= */
 @media (max-width: 620px) {
   .modal-overlay {
-    padding: 12px;
+    padding: 0;
   }
 
   .modal-booking {
-    padding: 28px;
+    padding: 32px;
     border-radius: 32px;
   }
-  .modal-booking::before {
-    inset: 12px;
-    border-radius: 24px;
-  }
   .booking-row {
+    width: 100%;
     grid-template-columns: 1fr;
     gap: 24px;
   }
   .modal-booking h3 {
-    font-size: 22px;
+    font-size: 24px;
     margin-bottom: 16px;
   }
   .modal-close {
-    top: 16px;
-    right: 16px;
+    top: 32px;
+    right: 32px;
   }
   .booking-field label {
-    font-size: 16px;
+    font-size: 18px;
   }
   .booking-field input,
   .booking-select-wrap select {
-    font-size: 16px;
+    font-size: 18px;
   }
   .booking-agreement {
-    font-size: 12px;
+    font-size: 16px;
   }
   .booking-submit {
     height: 45px;

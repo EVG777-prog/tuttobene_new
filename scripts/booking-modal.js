@@ -111,11 +111,9 @@
         return;
       }
 
-      const phoneField = form.elements.namedItem('phone');
       const data = {
         name: form.name.value.trim(),
         telegram: form.telegram.value.trim(),
-        phone: phoneField?.value.trim() || '',
         experience:
           form.experience.selectedOptions[0]?.textContent.trim() ||
           form.experience.value,

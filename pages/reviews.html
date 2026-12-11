@@ -409,34 +409,20 @@
                 title="Використовуйте лише літери, пробіли, апострофи та дефіси."
               />
             </div>
-            <div class="booking-field" data-field="phone">
-              <label for="booking-contact"
-                >Номер телефону<span class="req">*</span></label
-              >
-              <input
-                type="tel"
-                id="booking-phone"
-                name="phone"
-                placeholder="+380632345678"
-                required
-                pattern="^\+?\d{6,15}$"
-                title="Введіть від 6 до 15 цифр; на початку можна додати знак +."
-              />
-            </div>
-          </div>
-          <div class="booking-row">
             <div class="booking-field" data-field="telegram">
               <label for="booking-telegram"
-                >Нікнейм у Telegram<span class="req">*</span></label
+                >Ваш телефон або нік в Telegram<span class="req">*</span></label
               >
               <input
                 type="text"
                 id="booking-telegram"
                 name="telegram"
-                placeholder="@vlada.vlada"
+                placeholder="Введіть номер телефону або @нікнейм"
                 required
               />
             </div>
+          </div>
+          <div class="booking-row">
             <div class="booking-field" data-field="experience">
               <label for="booking-experience"
                 >Чи вивчали ви раніше італійську?<span class="req"
@@ -467,8 +453,7 @@
                 </svg>
               </div>
             </div>
-          </div>
-          <div class="booking-field" data-field="format">
+            <div class="booking-field" data-field="format">
             <label for="booking-format"
               >Формат занять<span class="req">*</span></label
             >
@@ -487,6 +472,7 @@
               >
                 <path d="m6 9 6 6 6-6" />
               </svg>
+            </div>
             </div>
           </div>
           <p class="booking-agreement">
