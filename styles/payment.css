@@ -178,6 +178,10 @@ body.payment-body {
 }
 
 @media (max-width: 620px) {
+  body.payment-body .breadcrumbs {
+    font-size: 12px;
+  }
+
   .payment-page {
     padding-top: 32px;
     row-gap: 20px;
@@ -185,44 +189,76 @@ body.payment-body {
 
   .payment-discount {
     align-items: flex-start;
-    font-size: 14px;
+    font-size: 16px;
     text-align: left;
   }
 
   .payment-discount input {
-    flex-basis: 24px;
-    width: 24px;
-    height: 24px;
+    flex-basis: 20px;
+    width: 20px;
+    height: 20px;
     border-radius: 7px;
   }
 
   .payment-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    align-items: stretch;
     gap: 12px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    margin-right: -16px;
+    padding-bottom: 4px;
+  }
+
+  .payment-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .payment-grid::after {
+    content: '';
+    flex: 0 0 calc(17% - 12px);
   }
 
   .payment-card {
-    min-height: 144px;
-    padding: 20px;
+    min-height: 0;
+    height: auto;
+    flex: 0 0 83%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scroll-margin-inline: 0;
+    padding: 16px;
     border-radius: 24px;
     column-gap: 8px;
+    row-gap: 12px;
+  }
+
+  .payment-row {
+    margin-top: 0;
+  }
+
+  .payment-card h3 {
+    font-size: 17px;
   }
 
   .payment-count {
-    font-size: 14px;
+    font-size: 18px;
   }
 
   .payment-sub {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .payment-price {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .payment-button {
     height: 42px;
     padding-inline: 18px;
-    font-size: 16px;
+    font-size: 18px;
   }
 }

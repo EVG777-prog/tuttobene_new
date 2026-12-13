@@ -2264,9 +2264,9 @@
 .home-page .rate-card .btn {
   min-height: 48px;
   padding-inline: 24px;
-  border: 1.5px solid #5c9279;
-  background: transparent;
-  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  color: var(--white);
 }
 
 .home-page .rate-card .btn:hover,

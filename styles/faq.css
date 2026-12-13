@@ -158,6 +158,14 @@
 }
 
 @media (max-width: 620px) {
+  body.faq-page-body .breadcrumbs {
+    font-size: 12px;
+  }
+
+  .faq-grid {
+    grid-template-areas: 'photo' 'content';
+  }
+
   .faq-page {
     padding-top: 32px;
   }
@@ -171,7 +179,7 @@
   }
 
   .faq-content {
-    padding: 20px 16px;
+    padding: 16px;
     border-radius: 24px;
   }
 
@@ -187,10 +195,10 @@
 
   .faq-question {
     min-height: 48px;
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .faq-answer p {
-    font-size: 14px;
+    font-size: 16px;
   }
 }

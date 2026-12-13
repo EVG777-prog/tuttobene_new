@@ -146,11 +146,11 @@ section {
   color: var(--white);
 }
 .btn-teal {
-  background: var(--main);
+  background: var(--accent);
   color: var(--white);
 }
 .btn-teal:hover {
-  background: var(--accent);
+  background: var(--main);
   opacity: 1;
 }
 .btn-sm {
@@ -1126,13 +1126,13 @@ body.menu-open {
   .home-chrome .header-inner {
     height: 52px;
     padding-inline: 0;
-    background: transparent;
+    background: var(--white);
     border-radius: 18px;
   }
 
   .home-chrome .site-header.is-scrolled .header-inner {
     padding-inline: 0;
-    background: transparent;
+    background: var(--white);
   }
 
   .home-chrome .site-header .header-inner > .brand {
