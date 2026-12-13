@@ -4,6 +4,12 @@
   padding-top: 90px;
 }
 
+@media (max-width: 760px) {
+  body.faq-page-body {
+    padding-top: 56px;
+  }
+}
+
 .faq-page {
   padding-top: 64px;
 }

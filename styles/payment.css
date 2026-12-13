@@ -4,6 +4,12 @@ body.payment-body {
   background: var(--grey-light);
 }
 
+@media (max-width: 760px) {
+  body.payment-body {
+    padding-top: 56px;
+  }
+}
+
 .payment-page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

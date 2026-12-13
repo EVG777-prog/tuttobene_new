@@ -1136,8 +1136,14 @@ body.menu-open {
   }
 
   .home-chrome .site-header .header-inner > .brand {
-    width: 132px;
-    flex-basis: 132px;
+    width: 143px;
+    height: 36px;
+    flex-basis: 143px;
+  }
+
+  .home-chrome .site-header .header-inner > .brand img {
+    width: 143px;
+    height: 36px;
   }
 
   .home-chrome .footer-panel {
