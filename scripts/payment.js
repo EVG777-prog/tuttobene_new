@@ -3,7 +3,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   const discountToggle = document.querySelector('#package-discount');
   if (!ratesList) return;
 
+  const { escapeHTML, formatPrice, pluralizeLessons } = window.TuttoBeneUtils;
   const rates = await getRates();
+  if (!rates.length) return;
 
   showRates();
   discountToggle?.addEventListener('change', updateDisplayedPrices);
@@ -18,15 +20,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     return hasPackageDiscount ? Math.round(basePrice * 0.9) : basePrice;
   }
 
-  function formatPrice(price) {
-    return new Intl.NumberFormat('uk-UA', {
-      maximumFractionDigits: 0,
-      useGrouping: true,
-    })
-      .format(price)
-      .replace(/[\u00a0\u202f]/g, ' ');
-  }
-
   function formatDuration(value) {
     return String(value ?? '')
       .replace(/^\((.*)\)$/, '$1')
@@ -35,7 +28,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function updateDisplayedPrices() {
     ratesList.querySelectorAll('.payment-price').forEach((priceElement, index) => {
-      priceElement.textContent = `${formatPrice(getPaymentPrice(rates[index]))} грн`;
+      const rate = rates[index];
+      if (!rate) return;
+      priceElement.textContent = `${formatPrice(getPaymentPrice(rate))} грн`;
     });
   }
 
@@ -43,15 +38,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     ratesList.innerHTML = '';
 
     rates.forEach((rate) => {
-      const rateElement = document.createElement('div');
+      const rateElement = document.createElement('article');
       rateElement.classList.add('payment-card');
 
       const duration = formatDuration(rate.duration);
 
-      rateElement.innerHTML = `  
-        <h3>${rate.name}</h3>
-        <div class="payment-sub">${duration}</div>
-        <div class="payment-count">${rate.quantity} ${pluralizeLessons(rate.quantity)}</div>
+      rateElement.innerHTML = `
+        <h3>${escapeHTML(rate.name)}</h3>
+        <div class="payment-sub">${escapeHTML(duration)}</div>
+        <div class="payment-count">${escapeHTML(rate.quantity)} ${pluralizeLessons(rate.quantity)}</div>
         <div class="payment-row">
             <a href="#" class="btn btn-teal btn-sm payment-button">Оплатити</a>
             <div class="payment-price">${formatPrice(getPaymentPrice(rate))} грн</div>
@@ -63,22 +58,32 @@ document.addEventListener('DOMContentLoaded', async () => {
     ratesList.querySelectorAll('.payment-button').forEach((button, index) => {
       button.addEventListener('click', async (clickEvent) => {
         clickEvent.preventDefault();
-        const amount = getPaymentPrice(rates[index]) * 100;
-        const bill = await createBill(amount);
-        window.location.href = bill.pageUrl;
+        if (button.dataset.loading === 'true') return;
+
+        const rate = rates[index];
+        if (!rate) return;
+
+        const amount = getPaymentPrice(rate) * 100;
+        if (amount <= 0) return;
+
+        button.dataset.loading = 'true';
+        button.setAttribute('aria-disabled', 'true');
+        try {
+          const bill = await createBill(amount);
+          if (!bill?.pageUrl) {
+            throw new Error('Monobank API did not return a payment URL');
+          }
+          window.location.href = bill.pageUrl;
+        } catch (error) {
+          console.error('Payment creation failed:', error);
+          window.alert(
+            'Не вдалося створити платіж. Будь ласка, спробуйте ще раз або зверніться до менеджера.'
+          );
+          delete button.dataset.loading;
+          button.removeAttribute('aria-disabled');
+        }
       });
     });
-  }
-
-  function pluralizeLessons(count) {
-    const number = Math.abs(Number(count));
-    const lastTwoDigits = number % 100;
-    const lastDigit = number % 10;
-
-    if (lastTwoDigits >= 11 && lastTwoDigits <= 14) return 'уроків';
-    if (lastDigit === 1) return 'урок';
-    if (lastDigit >= 2 && lastDigit <= 4) return 'уроки';
-    return 'уроків';
   }
 
   async function createBill(amount) {
@@ -116,6 +121,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         }),
       }
     );
+    if (!response.ok) {
+      throw new Error(`Monobank HTTP error: ${response.status}`);
+    }
     return response.json();
   }
 });

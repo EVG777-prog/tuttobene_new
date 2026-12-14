@@ -35,7 +35,6 @@
 
 .to-top-btn {
   color: var(--main); /* цвет по умолчанию */
-  transition: color 0.3s;
   bottom: 20px;
   left: 20px;
   width: 50px;
@@ -43,6 +42,7 @@
   cursor: pointer;
   display: none; /* скрыта по умолчанию */
   transition:
+    color 0.3s,
     background-color 0.3s,
     transform 0.3s;
 }
@@ -51,10 +51,10 @@
   width: 100%;
   height: 100%;
   display: block;
-  transition: filter 0.3s;
   filter: brightness(0) saturate(100%) invert(20%) sepia(90%) saturate(1900%)
     hue-rotate(202deg) brightness(92%) contrast(100%);
   transition:
+    filter 0.3s,
     background-color 0.3s,
     transform 0.3s;
 }

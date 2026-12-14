@@ -155,6 +155,7 @@
   max-width: 400px;
 }
 .booking-select-wrap {
+  position: relative;
   width: 100%;
   max-width: 400px;
 }
@@ -194,9 +195,6 @@
   }
 }
 
-.booking-select-wrap {
-  position: relative;
-}
 .booking-select-wrap select {
   appearance: none;
   -webkit-appearance: none;

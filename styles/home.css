@@ -130,7 +130,7 @@
 
 .intro-title {
   color: var(--onsurface);
-  letter-spacing: -2%;
+  letter-spacing: -0.02em;
   margin-top: 170px;
   position: relative;
   z-index: 2;
@@ -140,7 +140,7 @@
 }
 .intro-sub {
   margin-top: 14px;
-  letter-spacing: 2%;
+  letter-spacing: 0.02em;
   font-size: var(--text-lg);
   color: var(--grey-dark);
   position: relative;
@@ -175,20 +175,10 @@
   white-space: normal;
   color: var(--main);
 }
-.feature-label-mobile {
-  display: none;
-}
 .feature-label-mobile-only {
   display: none;
 }
 
-.intro-note {
-  margin-top: 15px;
-  font-size: var(--text-lg);
-  color: var(--grey-dark);
-  position: relative;
-  z-index: 2;
-}
 .intro-cta {
   margin-top: 14px;
   position: relative;
@@ -198,108 +188,6 @@
 /* ================= CHALLENGES ================= */
 .challenges {
   padding: 100px 0 0;
-}
-.challenges-title {
-  margin: 0 auto 32px;
-  color: var(--onsurface);
-  text-align: center;
-}
-.challenges-title span {
-  color: var(--main);
-}
-.challenges-grid {
-  max-width: var(--wrap);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 24px;
-  align-items: stretch;
-}
-.challenges-about {
-  grid-column: span 7;
-}
-.challenges-cafe {
-  grid-column: span 5;
-}
-.challenges-students {
-  grid-column: span 5;
-}
-.challenges-format {
-  grid-column: span 7;
-}
-.challenges-photo {
-  height: 265px;
-  min-height: 265px;
-  padding: 16px;
-  background: var(--white);
-  border-radius: var(--radius-xl);
-  position: relative;
-  overflow: hidden;
-}
-.challenges-photo img {
-  width: 100%;
-  height: 100%;
-  min-height: 233px;
-  display: block;
-  object-fit: cover;
-  border-radius: var(--radius-lg);
-}
-.challenges-card {
-  min-height: 265px;
-  padding: 16px;
-  background: var(--white);
-  border-radius: var(--radius-xl);
-}
-.challenges-card-inner {
-  height: 100%;
-  min-height: 233px;
-  padding: 24px;
-  background: var(--grey-light);
-  border-radius: var(--radius-lg);
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-}
-.challenges-tag {
-  display: flex;
-  margin-bottom: 48px;
-  height: 38px;
-  width: fit-content;
-  align-items: center;
-  gap: 8px;
-  border-radius: var(--radius-control);
-  background: var(--white);
-  color: var(--main);
-  padding: 8px 16px;
-  font-size: var(--text-md);
-  font-weight: 400;
-  white-space: nowrap;
-  color: var(--main);
-}
-.challenges-card h3 {
-  position: relative;
-  z-index: 2;
-  color: var(--onsurface);
-  margin-bottom: 8px;
-}
-.challenges-card p {
-  font-size: var(--text-lg);
-  color: var(--grey-dark);
-  margin: 0;
-  position: relative;
-  z-index: 2;
-}
-.challenges-card .blob {
-  width: 220px;
-  height: auto;
-  top: 0;
-  right: 0;
-}
-.challenges-card .blob img {
-  width: 100%;
-  height: auto;
 }
 
 /* ================= WHY US ================= */
@@ -631,7 +519,6 @@
   scroll-padding-inline: 0;
   position: relative;
   z-index: 2;
-  /* eslint-disable-next-line css/use-baseline */
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -694,7 +581,6 @@
   top: 0;
   width: 100%;
   height: 100%;
-  overflow: auto;
   background-color: rgba(37, 31, 31, 0.4); /* Черный фон с прозрачностью */
   overflow: hidden; /* Убираем прокрутку */
 }
@@ -923,33 +809,12 @@
 .club-card h2 span {
   color: var(--main);
 }
-.club-card .club-item {
-  font-family: var(--font-graphic);
-  font-size: 32px;
-}
 .club-card > p {
   font-size: 18px;
   line-height: 1.2;
   margin: 14px 0;
   position: relative;
   z-index: 2;
-}
-.club-item {
-  padding: 6px 0 0 0;
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--text-lg);
-  font-weight: 400;
-  color: var(--grey-dark);
-}
-.club-item img {
-  width: 12px;
-  height: 12px;
 }
 
 .club-tags {
@@ -1015,7 +880,6 @@
   }
 
   .intro-photo,
-  .challenges-photo,
   .club-photo {
     min-height: 340px;
   }
@@ -1056,24 +920,6 @@
     min-height: 34px;
     padding: 7px 12px;
     font-size: var(--text-sm);
-  }
-
-  .intro-note {
-    font-size: var(--text-md);
-  }
-
-  .challenges-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .challenges-grid > * {
-    grid-column: auto;
-    order: 0;
-  }
-
-  .challenges-photo,
-  .challenges-card {
-    min-height: 265px;
   }
 
   .why-grid {
@@ -1118,33 +964,11 @@
     letter-spacing: normal;
   }
 
-  .feature-row:nth-child(2) .feature-pill:first-child .feature-label-desktop {
-    display: none;
-  }
-
-  .feature-row:nth-child(2) .feature-pill:first-child .feature-label-mobile {
-    display: inline;
-  }
-
   .why-title,
   .why-us-inner {
     width: calc(100% + 32px);
     margin-left: -16px;
     margin-right: -16px;
-  }
-
-  .teachers-schedule {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .teachers-schedule .schedule {
-    order: 1;
-  }
-
-  .teachers-schedule .teachers {
-    order: 2;
-    padding-top: 56px;
   }
 
   .intro-grid {
@@ -1195,7 +1019,6 @@
     padding-top: 56px;
   }
 
-  .challenges-card,
   .cert-card,
   .club-card,
   .why-us-inner {
@@ -1236,11 +1059,6 @@
     font-size: 16px;
   }
 
-  .intro-note {
-    margin: 8px 0 24px;
-    font-size: 16px;
-  }
-
   .intro-cta {
     margin-top: 0;
   }
@@ -1257,74 +1075,6 @@
 
   .intro-photo img {
     object-position: center 7%;
-  }
-
-  .challenges-grid {
-    gap: 12px;
-    grid-template-columns: 1fr;
-  }
-
-  .challenges-about {
-    order: 1;
-  }
-
-  .challenges-cafe {
-    order: 2;
-  }
-
-  .challenges-format {
-    order: 3;
-  }
-
-  .challenges-students {
-    order: 4;
-  }
-
-  .challenges-title {
-    margin-bottom: 20px;
-  }
-
-  .challenges-photo {
-    height: 239px;
-    min-height: 0; /* перебиваем min-height: 340px из блока на 1100px */
-    padding: 12px;
-    border-radius: 32px;
-  }
-
-  .challenges-photo img {
-    min-height: 0;
-    object-position: center 5%;
-    border-radius: 24px;
-    object-fit: contain;
-  }
-
-  .challenges-card {
-    min-height: 0;
-    padding: 12px;
-    border-radius: 32px;
-  }
-
-  .challenges-card-inner {
-    height: auto;
-    min-height: 0;
-    padding: 16px;
-    border-radius: 24px;
-  }
-
-  .challenges-tag {
-    height: 32px;
-    margin-bottom: 24px;
-    padding: 8px 12px;
-    font-size: 12px;
-  }
-
-  .challenges-card h3 {
-    font-size: 20px;
-    margin-bottom: 4px;
-  }
-
-  .challenges-card p {
-    font-size: 16px;
   }
 
   .why-us-inner {
@@ -1683,22 +1433,6 @@
     margin: 10px 0;
   }
 
-  .club-item {
-    margin-top: 16px;
-    padding: 0;
-    gap: 8px;
-    font-size: 16px;
-  }
-
-  .club-card .club-item {
-    font-size: 16px;
-  }
-
-  .club-item img {
-    width: 12px;
-    height: 12px;
-  }
-
   .club-tags {
     gap: 6px;
     margin-top: -2px;
@@ -1726,97 +1460,6 @@
   --wrap: 1528px;
   background: #f7f7f7;
   padding: 98px 40px 40px;
-}
-
-.home-page .site-header {
-  top: 40px;
-  left: 40px;
-  right: 40px;
-}
-
-.home-page .header-inner {
-  max-width: var(--wrap);
-  height: 48px;
-  padding: 0;
-  gap: 32px;
-  background: transparent;
-  border-radius: 0;
-}
-
-.home-page .site-header.is-scrolled .header-inner {
-  background: #f7f7f7;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.home-page .site-header .header-inner > .brand {
-  display: block;
-  width: 143px;
-  flex: 0 0 143px;
-  height: auto;
-  margin: 0;
-}
-
-.home-page .main-nav {
-  flex: 1 1 auto;
-  justify-content: center;
-  gap: 32px;
-  row-gap: 4px;
-}
-
-.home-page .main-nav a {
-  font-size: 16px;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-}
-
-.home-page .header-actions {
-  flex: 0 0 auto;
-  gap: 24px;
-}
-
-.home-page .header-actions .icon-row {
-  gap: 12px;
-  margin-right: 0;
-}
-
-.home-page .header-actions .icon-btn {
-  width: 24px;
-  height: 24px;
-  color: var(--main);
-  background: transparent;
-}
-
-.home-page .header-actions .icon-btn img {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-}
-
-.home-page .pay-pill {
-  height: 48px;
-  gap: 8px;
-  padding: 0 24px;
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  background: transparent;
-  font-size: 20px;
-}
-
-.home-page .header-actions > .pay-pill {
-  margin-right: -8px;
-}
-
-.home-page .pay-pill img {
-  width: 56px;
-  height: 12px;
-  object-fit: contain;
-}
-
-.home-page .header-actions > .btn-orange {
-  height: 48px;
-  padding: 12px 24px;
-  font-size: 20px;
 }
 
 .home-page .intro {
@@ -2271,8 +1914,7 @@
 
 .home-page .rate-card .btn:hover,
 .home-page .cert-card .btn:hover,
-.home-page .club-card .btn:hover,
-.home-page .footer-cta-wrap .btn:hover {
+.home-page .club-card .btn:hover {
   background: var(--main);
   border-color: var(--main);
   color: var(--white);
@@ -2687,115 +2329,7 @@
   color: var(--white);
 }
 
-.home-page .site-footer {
-  padding-top: 100px;
-}
-
-.home-page .footer-inner {
-  padding: 0;
-  border-radius: 36px;
-  background: var(--main);
-}
-
-.home-page .footer-inner::before {
-  content: none;
-}
-
-.home-page .footer-panel {
-  padding: 32px;
-}
-
-.home-page .footer-top {
-  grid-template-columns: 236px 183px 132px minmax(0, 1fr);
-  gap: 100px;
-}
-
-.home-page .footer-tagline {
-  line-height: 22px;
-}
-
-.home-page .footer-col h5 {
-  margin-bottom: 16px;
-  font-size: 24px;
-  line-height: 29px;
-}
-
-.home-page .footer-links {
-  column-gap: 40px;
-  row-gap: 32px;
-}
-
-.home-page .footer-contacts .icon-row {
-  margin-top: 16px;
-}
-
-.home-page .footer-divider {
-  margin: 24px 0 0;
-}
-
-.home-page .footer-bottom {
-  padding-top: 24px;
-}
-
-.home-page .footer-cta-wrap .btn {
-  height: 48px;
-  padding: 12px 24px;
-}
-
-.home-page .footer-brand .brand img {
-  filter: brightness(0) invert(1);
-}
-
-.home-page .footer-tagline,
-.home-page .footer-col h5,
-.home-page .footer-links a {
-  color: var(--white);
-}
-
-.home-page .footer-contacts .icon-btn {
-  background: transparent;
-}
-
-.home-page .footer-cta-wrap .btn {
-  background: var(--accent);
-}
-
-.home-page .footer-divider {
-  background: rgb(255 255 255 / 65%);
-}
-
-.home-page .footer-bottom {
-  color: #aaa9c3;
-}
-
-.home-page .site-header.is-scrolled {
-  top: 0;
-}
-
 @media (min-width: 1100px) and (max-width: 1399px) {
-  .home-page .site-header .header-inner > .brand {
-    display: block;
-    width: 110px;
-    flex-basis: 110px;
-  }
-
-  .home-page .main-nav {
-    gap: 18px;
-  }
-
-  .home-page .main-nav a {
-    font-size: 16px;
-  }
-
-  .home-page .header-actions {
-    gap: 24px;
-  }
-
-  .home-page .header-actions .btn {
-    padding-inline: 16px;
-    font-size: 16px;
-  }
-
   .home-page .intro-title {
     font-size: clamp(54px, 6vw, 78px);
   }
@@ -2819,19 +2353,6 @@
 }
 
 @media (max-width: 1099px) {
-  .home-page .header-inner {
-    background: var(--white);
-    border-radius: 18px;
-    padding: 8px 16px;
-  }
-
-  .home-page .site-header .header-inner > .brand {
-    display: block;
-    width: 140px;
-    flex: 0 0 140px;
-    height: auto;
-  }
-
   .home-page .intro-grid {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   }
@@ -2935,53 +2456,11 @@
     font-size: 32px;
     line-height: 1.1;
   }
-
-  .home-page .footer-top {
-    grid-template-columns: 1fr;
-    gap: 34px;
-  }
-
-  .home-page .footer-col h5 {
-    margin: 32px 0 16px;
-    font-size: var(--text-lg);
-    line-height: normal;
-  }
-
-  .home-page .footer-links {
-    column-gap: 20px;
-    row-gap: 10px;
-  }
-
-  .home-page .footer-divider {
-    margin: 24px 0 0;
-  }
-
-  .home-page .footer-bottom {
-    padding-top: 0;
-  }
 }
 
 @media (max-width: 760px) {
   .home-page {
     padding: 68px 16px 16px;
-  }
-
-  .home-page .site-header {
-    top: 12px;
-    left: 16px;
-    right: 16px;
-  }
-
-  .home-page .header-inner {
-    height: 52px;
-    padding-inline: 0;
-    background: transparent;
-    border-radius: 18px;
-  }
-
-  .home-page .site-header .header-inner > .brand {
-    width: 132px;
-    flex-basis: 132px;
   }
 
   .home-page .intro {
@@ -3286,11 +2765,6 @@
     font-size: 12px;
   }
 
-  .home-page .rates-note:not(.rates-note-mobile) {
-    display: block;
-    margin-top: 8px;
-  }
-
   .home-page .teachers-inner {
     padding: 18px;
     border-radius: 28px;
@@ -3331,6 +2805,7 @@
     min-height: 0;
     flex: 0 0 250px;
     align-self: center;
+    border-radius: 16px;
   }
 
   .home-page .teacher-info {
@@ -3351,11 +2826,6 @@
   .home-page .teacher-bio {
     margin-top: 8px;
     font-size: 14px;
-  }
-
-  .home-page .teacher-photo {
-    min-height: 0;
-    border-radius: 16px;
   }
 
   .home-page .schedule-head p {
@@ -3518,43 +2988,5 @@
 
   .home-page .club-photo img {
     border-radius: 24px;
-  }
-
-  .home-page .footer-panel {
-    padding: 16px;
-  }
-
-  .home-page .footer-inner {
-    border-radius: 24px;
-  }
-
-  .home-page .footer-tagline {
-    font-size: 16px;
-  }
-
-  .home-page .footer-top {
-    gap: 32px;
-  }
-
-  .home-page .footer-col h5 {
-    margin-top: 0;
-    font-size: var(--text-lg);
-    line-height: normal;
-  }
-
-  .home-page .footer-divider {
-    margin: -8px 0 24px;
-  }
-
-  .home-page .footer-bottom {
-    gap: 32px;
-  }
-
-  .home-page .footer-links {
-    gap: 24px;
-  }
-
-  .home-page .site-footer {
-    padding-top: 56px;
   }
 }

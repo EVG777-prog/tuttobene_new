@@ -3,15 +3,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (!Number.isFinite(count)) return;
 
   const countLabel = `${count} відгуків`;
-  document
-    .querySelectorAll('.badge-pill .count, .google-badge .count')
-    .forEach((element) => {
-      element.textContent = countLabel;
-    });
+  document.querySelectorAll('.badge-pill, .google-badge').forEach((badge) => {
+    const countEl = badge.querySelector('.count');
+    if (!countEl) return;
 
-  document
-    .querySelectorAll('.badge-pill, .google-badge')
-    .forEach((badge) => {
-      badge.setAttribute('aria-label', `${countLabel} в Google`);
-    });
+    countEl.textContent = countLabel;
+    badge.setAttribute('aria-label', `${countLabel} в Google`);
+  });
 });

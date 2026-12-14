@@ -19,7 +19,7 @@ async function getDataFromGoogleSheet(page, range, sheet_id) {
   }
 }
 
-function getSheduleArray(data) {
+function getScheduleArray(data) {
   return data.map((lesson) => {
     return {
       level: lesson[0],
@@ -81,13 +81,13 @@ async function getLessons(pageTitle) {
 
   if (cachedLesson === null) {
     try {
-      // Ваш код для получения данных, например, запрос к серверу
       const dataLessons = await getDataFromGoogleSheet(
         pageSheet,
         'A2:F333',
         SHEET_ID
       );
-      const data = getSheduleArray(dataLessons.values);
+      if (!dataLessons?.values) return [];
+      const data = getScheduleArray(dataLessons.values);
 
       cachedLesson = data; // Кэшируем данные
     } catch (error) {
@@ -116,7 +116,6 @@ async function getRates() {
       return [];
     }
   }
-  console.log('cachedRates:', cachedRates);
   return cachedRates;
 }
 

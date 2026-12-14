@@ -3,8 +3,8 @@
   const overlay = document.getElementById('booking-modal');
   if (!overlay) return;
 
-  const modalTitle = overlay.querySelector('h3');
-  const originalTitle = modalTitle.textContent;
+  const modalTitle = overlay.querySelector('#booking-modal-title');
+  const originalTitle = modalTitle?.textContent || '';
   let selectedGroup = '';
 
   function openModal(e) {
@@ -12,6 +12,7 @@
     overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
+    overlay.querySelector('input, select')?.focus();
   }
 
   function closeModal() {
@@ -22,8 +23,10 @@
     overlay.querySelector('.booking-success')?.remove();
     const form = overlay.querySelector('.booking-form');
     if (form) form.hidden = false;
-    modalTitle.textContent = originalTitle;
-    modalTitle.hidden = false;
+    if (modalTitle) {
+      modalTitle.textContent = originalTitle;
+      modalTitle.hidden = false;
+    }
     selectedGroup = '';
 
     overlay.querySelectorAll('.booking-field').forEach((field) => {
@@ -68,13 +71,13 @@
     }
   });
 
-  // Form validation + submit — replace the TODO with your real submit logic
-  // (EmailJS / Google Sheets / your own endpoint, same pattern as rates.js)
+  // Form validation and submission
   const form = document.getElementById('booking-form');
   if (form) {
     function validateField(field) {
       const input = field.querySelector('input, select');
-      const isValid = input.value.trim() !== '';
+      const hasValue = input.value.trim() !== '';
+      const isValid = hasValue && input.checkValidity();
       field.classList.toggle('has-error', !isValid);
       return isValid;
     }
@@ -157,7 +160,7 @@
         successMessage.append(icon, copy);
         form.insertAdjacentElement('afterend', successMessage);
         form.hidden = true;
-        modalTitle.hidden = true;
+        if (modalTitle) modalTitle.hidden = true;
       } catch (error) {
         console.error('Failed to send booking request:', error);
         window.alert('Не вдалося надіслати заявку. Будь ласка, спробуйте ще раз.');

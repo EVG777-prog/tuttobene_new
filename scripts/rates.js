@@ -1,19 +1,8 @@
-document.addEventListener('DOMContentLoaded', async (event) => {
+document.addEventListener('DOMContentLoaded', async () => {
   const ratesList = document.querySelector('.rates-grid');
   if (!ratesList) return;
 
-  function escapeHTML(value) {
-    return String(value ?? '').replace(/[&<>"']/g, (char) => {
-      const entities = {
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;',
-      };
-      return entities[char];
-    });
-  }
+  const { escapeHTML } = window.TuttoBeneUtils;
 
   const getFormatLabel = (rateName) => {
     if (rateName.includes('Удвох')) return 'Навчання в парі';
@@ -78,12 +67,7 @@ document.addEventListener('DOMContentLoaded', async (event) => {
       const safeDescription = escapeHTML(formattedDescription);
       const price = escapeHTML(rate.price);
       const formatLabel = getFormatLabel(sourceName);
-      const isIndividual =
-        sourceName.includes('Індивідуальні заняття') ||
-        formatLabel.includes('Індивідуальні заняття');
-      const formatIcon = isIndividual
-        ? 'assets/icons/icon_list_bullet.svg'
-        : 'assets/icons/icon_list_bullet.svg';
+      const formatIcon = 'assets/icons/icon_list_bullet.svg';
       const detailIcon = 'assets/icons/icon_list_bullet_green.svg';
       const detailItems = Array.isArray(rate.details)
         ? rate.details
@@ -121,21 +105,6 @@ document.addEventListener('DOMContentLoaded', async (event) => {
     if (!ratesList.children.length) {
       ratesList.innerHTML =
         '<p class="rates-loading">Наразі тарифів немає.</p>';
-      return;
     }
-
-    // Получаем модальное окно
-    const modal = document.getElementById('myModal');
-
-    // Получаем все кнопки, которые открывают модальное окно
-    const btns = ratesList.querySelectorAll('.apply-button');
-
-    // Добавляем обработчик событий для каждой кнопки
-    btns.forEach(function (btn) {
-      btn.onclick = function () {
-        modal.style.display = 'block';
-        document.body.classList.add('no-scroll');
-      };
-    });
   }
 });

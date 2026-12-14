@@ -1,6 +1,7 @@
-const reviewsGrid = document.querySelector('.reviews-grid');
+document.addEventListener('DOMContentLoaded', () => {
+  const reviewsGrid = document.querySelector('.reviews-grid');
+  if (!reviewsGrid || typeof reviews === 'undefined') return;
 
-if (reviewsGrid) {
   reviews.forEach(({ name, level, review, avatar }) => {
     const card = document.createElement('article');
     card.className = 'review-card';
@@ -37,4 +38,4 @@ if (reviewsGrid) {
     card.append(decoration, text, author);
     reviewsGrid.append(card);
   });
-}
+});

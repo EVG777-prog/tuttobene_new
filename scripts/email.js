@@ -1,5 +1,9 @@
 // ================= EMAILJS =================
 document.addEventListener('DOMContentLoaded', () => {
+  if (typeof emailjs === 'undefined' || typeof EMAILJS_PUBLIC_KEY === 'undefined') {
+    return;
+  }
+
   emailjs.init({
     publicKey: EMAILJS_PUBLIC_KEY,
   });
@@ -33,8 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
-  async function sendEmail(params) {
-    return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID_SIGN, {
+  async function sendEmail(params, templateId = EMAILJS_TEMPLATE_ID_SIGN) {
+    return emailjs.send(EMAILJS_SERVICE_ID, templateId, {
       ...getCommonParams(),
       ...params,
     });
@@ -69,24 +73,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function handleTelegramClick(e) {
-    e.preventDefault();
-
     const href = e.currentTarget.href;
-
     sendUTMEmail(href);
-
-    setTimeout(() => {
-      window.open(href, '_blank');
-    }, 100);
   }
 
   async function sendUTMEmail(linkUrl) {
     if (localStorage.getItem(EMAIL_SENT_KEY)) return;
 
     try {
-      await sendEmail({
-        link_clicked: linkUrl,
-      });
+      await sendEmail(
+        {
+          link_clicked: linkUrl,
+        },
+        EMAILJS_TEMPLATE_ID_TELEGRAM || EMAILJS_TEMPLATE_ID_SIGN
+      );
 
       localStorage.setItem(EMAIL_SENT_KEY, 'true');
     } catch (error) {

@@ -2,26 +2,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const burgerBtn = document.getElementById('burgerBtn');
   const mobileMenu = document.getElementById('mobileMenu');
   const mobileMenuClose = document.getElementById('mobileMenuClose');
+  if (!burgerBtn || !mobileMenu || !mobileMenuClose) return;
 
   function openMenu() {
-    console.log('Open');
-    console.log('burgerBtn', burgerBtn);
-    console.log('mobileMenu', mobileMenu);
-    console.log('mobileMenuClose', mobileMenuClose);
     mobileMenu.classList.add('open');
     document.body.classList.add('menu-open');
+    burgerBtn.setAttribute('aria-expanded', 'true');
   }
+
   function closeMenu() {
-    console.log('Close');
     mobileMenu.classList.remove('open');
     document.body.classList.remove('menu-open');
+    burgerBtn.setAttribute('aria-expanded', 'false');
   }
 
   burgerBtn.addEventListener('click', openMenu);
   mobileMenuClose.addEventListener('click', closeMenu);
 
-  // закрытие по клику на ссылку меню
   mobileMenu.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+      closeMenu();
+    }
   });
 });

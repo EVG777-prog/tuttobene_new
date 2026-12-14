@@ -68,18 +68,9 @@ function scheduleNormalizeLevel(levelStr) {
 }
 
 function scheduleTranslateDays(schedule) {
-  const days = {
-    ПН: 'ПН',
-    ВТ: 'ВТ',
-    СР: 'СР',
-    ЧТ: 'ЧТ',
-    ПТ: 'ПТ',
-    СБ: 'СБ',
-    НД: 'НД',
-  };
   return (schedule || '').replace(
     /(^|[^А-ЯЁІЇЄҐA-Z])(ПН|ВТ|СР|ЧТ|ПТ|СБ|НД)(?=$|[^А-ЯЁІЇЄҐA-Z])/gi,
-    (match, prefix, day) => `${prefix}${days[day.toUpperCase()] || day}`
+    (match, prefix, day) => `${prefix}${day.toUpperCase()}`
   );
 }
 
@@ -192,6 +183,8 @@ function scheduleRenderGroupCards() {
     return;
   }
 
+  const { escapeHTML } = window.TuttoBeneUtils;
+
   domGrid.innerHTML = filtered
     .map((row) => {
       const title = row.groupNumber ? `Група ${row.groupNumber}` : 'Група';
@@ -201,22 +194,25 @@ function scheduleRenderGroupCards() {
       const { badge: badgeClass = 'status-a', card: cardClass = 'level-a1' } =
         SCHEDULE_LEVEL_MAP[row._normLevel] || {};
 
-      const badgeLabel = row._normLevel;
+      const badgeLabel = escapeHTML(row._normLevel);
 
       const rate = scheduleRatesMap.get(row._rateKey);
-      const priceLine = rate
-        ? `${scheduleFormatCurrency(rate.price)} / ${rate.quantity} уроків`
-        : scheduleFormatCurrency(row.rate) || '—';
+      const priceLine = escapeHTML(
+        rate
+          ? `${scheduleFormatCurrency(rate.price)} / ${rate.quantity} уроків`
+          : scheduleFormatCurrency(row.rate) || '—'
+      );
 
+      const teacherName = escapeHTML(row.teacher);
       const teacherLink = scheduleTeachersMap.get(row._teacherKey);
       const teacherVideoIcon = teacherLink
-        ? `<span class="yt-icon" onclick="showTeacherVideo('${teacherLink}')">
-             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        ? `<button type="button" class="yt-icon" data-video-url="${escapeHTML(teacherLink)}" aria-label="Відео викладача ${teacherName}">
+             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                <path fill="currentColor" d="M0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24C5.37258 24 0 18.6274 0 12Z"/>
                <path stroke="white" stroke-linecap="round" stroke-linejoin="round" d="M10.0002 18.6666H14.0002C17.3335 18.6666 18.6668 17.3333 18.6668 13.9999V9.99992C18.6668 6.66659 17.3335 5.33325 14.0002 5.33325H10.0002C6.66683 5.33325 5.3335 6.66659 5.3335 9.99992V13.9999C5.3335 17.3333 6.66683 18.6666 10.0002 18.6666Z"/>
                <path stroke="white" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" d="M10.0669 12V11.0133C10.0669 9.73999 10.9669 9.22666 12.0669 9.85999L12.9202 10.3533L13.7736 10.8467C14.8736 11.48 14.8736 12.52 13.7736 13.1533L12.9202 13.6467L12.0669 14.14C10.9669 14.7733 10.0669 14.2533 10.0669 12.9867V12Z"/>
              </svg>
-           </span>`
+           </button>`
         : '';
 
       return `
@@ -224,12 +220,12 @@ function scheduleRenderGroupCards() {
           <div class="group-card-inner">
           ${CARD_BLOB_SVG}
           <div class="group-head">
-            <h3>${title}</h3>
+            <h3>${escapeHTML(title)}</h3>
             <span class="status-pill ${badgeClass}">${badgeLabel}</span>
           </div>
           <ul class="group-rows">
-            <li>${CARD_BULLET_ICON}Розклад: &nbsp;<b class="group-schedule-value">${scheduleTranslateDays(row.schedule)}</b></li>
-            <li>${CARD_BULLET_ICON}Викладач: <b>${row.teacher}</b> ${teacherVideoIcon}</li>
+            <li>${CARD_BULLET_ICON}Розклад: &nbsp;<b class="group-schedule-value">${escapeHTML(scheduleTranslateDays(row.schedule))}</b></li>
+            <li>${CARD_BULLET_ICON}Викладач: <b>${teacherName}</b> ${teacherVideoIcon}</li>
             <li>${CARD_BULLET_ICON}Вартість: &nbsp;<b>${priceLine}</b></li>
           </ul>
           <a href="#booking" class="group-link" data-booking-group="${encodedGroup}">
@@ -348,6 +344,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   domFilterLevel?.addEventListener('change', (e) => {
     scheduleFilterState.level = e.target.value;
     scheduleRenderAll();
+  });
+
+  domGrid.addEventListener('click', (e) => {
+    const videoBtn = e.target.closest('.yt-icon[data-video-url]');
+    if (videoBtn && typeof showTeacherVideo === 'function') {
+      showTeacherVideo(videoBtn.dataset.videoUrl);
+    }
   });
 
   // выравниваем высоту строк в карточках при изменении ширины окна

@@ -27,13 +27,13 @@ function showTeacherVideo(link) {
     }
 
     if (videoId) videoUrl = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}`;
-  } catch (error) {
+  } catch {
     return;
   }
 
   videoModalIframe.src = videoUrl.includes('?') ? `${videoUrl}&autoplay=1` : `${videoUrl}?autoplay=1`;
   videoModalContainer.style.display = 'block';
-  document.body.style.overflow = 'hidden'; // блокируем прокрутку фона
+  document.body.classList.add('no-scroll');
 }
 
 function closeVideoModal() {
@@ -41,7 +41,7 @@ function closeVideoModal() {
 
   videoModalContainer.style.display = 'none';
   videoModalIframe.src = ''; // останавливаем видео
-  document.body.style.overflow = 'auto'; // включаем прокрутку основного контента
+  document.body.classList.remove('no-scroll');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -52,5 +52,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // закрытие по клику вне содержимого модалки
   videoModalContainer.addEventListener('click', (event) => {
     if (event.target === event.currentTarget) closeVideoModal();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && videoModalContainer.style.display === 'block') {
+      closeVideoModal();
+    }
   });
 });

@@ -42,7 +42,7 @@
       href="styles/floating-buttons.css?v=italian-ui-20261202"
     />
   </head>
-  <body class="home-page">
+  <body class="home-page" id="top">
     <!-- Google Tag Manager (noscript) -->
     <!-- prettier-ignore -->
     <noscript>
@@ -77,6 +77,7 @@
               href="https://telegram.me/tuttobene_school_bot"
               aria-label="Telegram"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <img src="assets/icons/icon_telegram_normal.svg" alt="Telegram" />
             </a>
@@ -85,6 +86,7 @@
               href="mailto:iledefrancekiev@gmail.com"
               aria-label="Електронна пошта"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <img
                 src="assets/icons/icon_email_normal.svg?v=transparent-cutouts-20261203"
@@ -96,7 +98,7 @@
               href="https://www.instagram.com/tuttobene_ua/?r=nametag"
               aria-label="Instagram"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
             >
               <img
                 src="assets/icons/icon_instagram_normal.svg?v=transparent-cutouts-20261203"
@@ -412,9 +414,6 @@
             </div>
           </div>
         </div>
-        <span class="why-bellissimo why-bellissimo-mobile" aria-hidden="true"
-          >Bellissimo!</span
-        >
         <div class="why-photo">
           <img
             class="why-photo-image"
@@ -457,7 +456,6 @@
       </div>
     </section>
 
-    <!-- <div class="teachers-schedule"> -->
     <!-- ================= TEACHERS ================= -->
     <section class="teachers" id="teachers">
       <div id="video-modal" class="modal-video">
@@ -473,15 +471,6 @@
         </div>
       </div>
       <div class="teachers-inner">
-        <div
-          class="blob"
-          style="width: 100%; height: 100%; top: 0px; right: 0px"
-        >
-          <img
-            src="assets/pictures/teachers-graphic.svg"
-            alt="Декоративний елемент"
-          />
-        </div>
         <div class="teachers-head">
           <h2>Наші <span>викладачі</span></h2>
           <div class="carousel-arrows">
@@ -546,7 +535,7 @@
                   src="assets/icons/icon_list_bullet.svg"
                   alt="Позначка списку"
                 />
-                Вартість: &nbsp <b class="cert-price-value">дорівнює вартості обраного тарифу</b>
+                Вартість: &nbsp;<b class="cert-price-value">дорівнює вартості обраного тарифу</b>
               </li>
               <li>
                 <img
@@ -571,7 +560,6 @@
           <img
             src="assets/pictures/picture_certificate.webp"
             alt="Сертифікати"
-            onload="handleImageLoad()"
           />
         </div>
       </div>
@@ -601,11 +589,11 @@
           </p>
           <p>
             У нашій школі щовівторка о 19:00, час київський, проходить розмовний
-            клуб онлайн в Zoom, на якому наша викладач Давід готує список питань
+            клуб онлайн в Zoom, на якому наш викладач Давід готує список питань
             на певну тему для обговорення.
           </p>
           <div class="club-tags">
-            <span>Щосуботи о 19:00</span>
+            <span>Щовівторка о 19:00</span>
             <span>150 грн (студентам школи — безкоштовно)</span>
           </div>
           <a href="#booking" class="btn btn-orange">Записатись</a>
@@ -862,7 +850,9 @@
     <a
       href="https://telegram.me/tuttobene_school_bot"
       target="_blank"
+      rel="noopener noreferrer"
       class="chat-btn"
+      aria-label="Telegram чат"
     >
       <img src="assets/icons/icon_chat.svg" alt="Чат" />
     </a>
@@ -873,16 +863,13 @@
     </a>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <!-- <script src="scripts/saveUTM.js"></script> -->
-    <!-- <script src="scripts/burger-menu.js"></script> -->
-    <!-- <script src="scripts/sign-up.js"></script> -->
-    <!-- <script src="scripts/floating-buttons.js"></script> -->
 
     <script src="data/settings.js"></script>
+    <script src="scripts/utils.js"></script>
     <script src="scripts/getDataGoogleSheet.js?v=italian-20261202"></script>
     <script src="scripts/video-modal.js?v=teachers-20261021"></script>
     <script src="scripts/email.js?v=italian-20261202"></script>
-    <script src="scripts/custum-select.js"></script>
+    <script src="scripts/custom-select.js"></script>
     <script src="scripts/burger.js"></script>
     <script src="scripts/booking-modal.js?v=italian-20261202"></script>
     <script src="scripts/floating-buttons.js"></script>

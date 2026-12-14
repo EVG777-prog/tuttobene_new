@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="../styles/booking-modal.css?v=italian-ui-20261202" />
     <link rel="stylesheet" href="../styles/floating-buttons.css?v=italian-ui-20261202" />
   </head>
-  <body class="home-chrome">
+  <body class="home-chrome" id="top">
     <!-- Google Tag Manager (noscript) -->
     <!-- prettier-ignore -->
     <noscript>
@@ -70,6 +70,7 @@
               href="https://telegram.me/tuttobene_school_bot"
               aria-label="Telegram"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <img src="../assets/icons/icon_telegram_normal.svg" alt="Telegram" />
             </a>
@@ -78,6 +79,7 @@
               href="mailto:iledefrancekiev@gmail.com"
               aria-label="Електронна пошта"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <img
                 src="../assets/icons/icon_email_normal.svg?v=transparent-cutouts-20261203"
@@ -89,7 +91,7 @@
               href="https://www.instagram.com/tuttobene_ua/?r=nametag"
               aria-label="Instagram"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
             >
               <img
                 src="../assets/icons/icon_instagram_normal.svg?v=transparent-cutouts-20261203"
@@ -226,21 +228,11 @@
         aria-label="274 відгуків в Google"
       >
         <span class="stars">
-          <div>
-            <img src="../assets/icons/icon-star.svg" alt="Зірка" />
-          </div>
-          <div>
-            <img src="../assets/icons/icon-star.svg" alt="Зірка" />
-          </div>
-          <div>
-            <img src="../assets/icons/icon-star.svg" alt="Зірка" />
-          </div>
-          <div>
-            <img src="../assets/icons/icon-star.svg" alt="Зірка" />
-          </div>
-          <div>
-            <img src="../assets/icons/icon-star.svg" alt="Зірка" />
-          </div>
+          <span><img src="../assets/icons/icon-star.svg" alt="Зірка" /></span>
+          <span><img src="../assets/icons/icon-star.svg" alt="Зірка" /></span>
+          <span><img src="../assets/icons/icon-star.svg" alt="Зірка" /></span>
+          <span><img src="../assets/icons/icon-star.svg" alt="Зірка" /></span>
+          <span><img src="../assets/icons/icon-star.svg" alt="Зірка" /></span>
         </span>
         <span class="count">274 відгуків</span>
         <img
@@ -500,7 +492,9 @@
     <a
       href="https://telegram.me/tuttobene_school_bot"
       target="_blank"
+      rel="noopener noreferrer"
       class="chat-btn"
+      aria-label="Telegram чат"
     >
       <img src="../assets/icons/icon_chat.svg" alt="Чат" />
     </a>
@@ -509,18 +503,16 @@
     <a
       id="toTopBtn"
       class="to-top-btn"
-      href="../index.html#top"
+      href="#top"
       aria-label="Вгору"
     >
       <img src="../assets/icons/icon_up.svg" alt="Вгору" />
     </a>
 
-    <script
-      type="text/javascript"
-      src="https://cdn.emailjs.com/dist/email.min.js"
-    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <script src="../data/settings.js"></script>
+    <script src="../scripts/utils.js"></script>
     <script src="../scripts/getDataGoogleSheet.js?v=italian-20261202"></script>
     <script src="../scripts/google-reviews-count.js?v=reviews-count-20261128"></script>
     <script src="../data/reviews.js"></script>

@@ -277,7 +277,7 @@
   content: '';
   display: block;
   height: 1px;
-  background: var(--strock); /* Светло-серая линия */
+  background: var(--stroke); /* Светло-серая линия */
   margin: 0 22px 8px 22px; /* Отступы по бокам (22px) и снизу (8px) до первого варианта */
 }
 

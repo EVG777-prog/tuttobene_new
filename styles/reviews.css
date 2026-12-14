@@ -1,6 +1,13 @@
 /* ================= REVIEWS PAGE ================= */
 body.home-chrome {
   background: var(--grey-light);
+  padding-top: 90px;
+}
+
+@media (max-width: 760px) {
+  body.home-chrome {
+    padding-top: 56px;
+  }
 }
 
 .reviews-page {
@@ -48,14 +55,15 @@ body.home-chrome {
   color: var(--grey-dark);
   position: relative;
   z-index: 2;
-  margin: 0 0 20px;
+  margin: 0;
+  padding-bottom: 8px;
 }
 
 .review-author {
   order: 0;
   margin: 0;
-  padding-top: 0;
-  border-top: 1px solid var(--strock);
+  padding-top: 8px;
+  border-top: 1px solid var(--stroke);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -178,11 +186,6 @@ body.home-chrome {
   }
   .review-text {
     font-size: 16px;
-    margin-bottom: 0;
-    padding-bottom: 8px;
-  }
-  .review-author {
-    padding-top: 8px;
   }
 
   .review-avatar {
@@ -218,15 +221,5 @@ body.home-chrome {
   }
   .google-badge .count {
     font-size: 16px;
-  }
-}
-
-body.home-chrome {
-  padding-top: 90px;
-}
-
-@media (max-width: 760px) {
-  body.home-chrome {
-    padding-top: 56px;
   }
 }

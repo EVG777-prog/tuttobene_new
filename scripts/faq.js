@@ -1,6 +1,8 @@
-const faqList = document.querySelector('.faq-list');
+document.addEventListener('DOMContentLoaded', () => {
+  const faqList = document.querySelector('.faq-list');
+  if (!faqList || typeof faqData === 'undefined') return;
 
-faqData.forEach(({ question, answer }, index) => {
+  faqData.forEach(({ question, answer }, index) => {
   const item = document.createElement('div');
   item.className = `faq-item${index === 0 ? ' is-open' : ''}`;
 
@@ -38,9 +40,10 @@ faqData.forEach(({ question, answer }, index) => {
         .setAttribute('aria-expanded', 'false');
     });
 
-    if (!isOpen) {
-      item.classList.add('is-open');
-      button.setAttribute('aria-expanded', 'true');
-    }
+      if (!isOpen) {
+        item.classList.add('is-open');
+        button.setAttribute('aria-expanded', 'true');
+      }
+    });
   });
 });
