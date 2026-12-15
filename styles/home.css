@@ -419,10 +419,6 @@
   position: relative;
   z-index: 2;
 }
-.rate-card .btn:hover {
-  color: var(--accent);
-  opacity: 1;
-}
 .rate-card-footer {
   margin-top: auto;
   padding-top: 24px;
@@ -570,6 +566,7 @@
   margin-top: 8px;
   margin-bottom: 0;
   font-size: var(--text-lg);
+  font-weight: 100;
   line-height: 1.2;
   color: var(--grey-dark);
 }
@@ -1837,7 +1834,8 @@
 }
 
 .home-page .rate-card-featured {
-  min-height: 348px;
+  min-height: 0;
+  align-self: start;
   grid-template-columns: 200px minmax(0, 1fr);
   gap: 24px;
   padding: 24px;
@@ -1849,6 +1847,8 @@
 
 .home-page .rate-card:nth-child(n + 3) {
   grid-column: span 2;
+  min-height: 0;
+  align-self: start;
 }
 
 .home-page .rate-card-photo {
@@ -1856,8 +1856,20 @@
   border-radius: 16px;
 }
 
-.home-page .rate-card-photo img {
+.home-page .rate-card-featured .rate-card-photo {
+  position: relative;
   min-height: 0;
+  align-self: stretch;
+}
+
+.home-page .rate-card-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center bottom;
 }
 
 .home-page .rate-format {
@@ -1876,7 +1888,7 @@
 
 .home-page .rate-details {
   display: grid;
-  gap: 16px;
+  gap: 8px;
   margin-top: 22px;
 }
 
@@ -1900,6 +1912,11 @@
   padding-top: 24px;
 }
 
+.home-page .rate-card-featured .rate-card-footer {
+  margin-top: 0;
+  padding-top: 24px;
+}
+
 .home-page .rate-card .price {
   font-size: 24px;
 }
@@ -1908,17 +1925,23 @@
   min-height: 48px;
   padding-inline: 24px;
   border: 1.5px solid var(--accent);
-  background: var(--accent);
-  color: var(--white);
+  background: transparent;
+  color: var(--accent);
 }
 
-.home-page .rate-card .btn:hover,
 .home-page .cert-card .btn:hover,
 .home-page .club-card .btn:hover {
   background: var(--main);
-  border-color: var(--main);
+  border-color: var(--white);
   color: var(--white);
-  transform: translateY(-1px);
+}
+
+.home-page .rate-card .btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+  opacity: 1;
+  transform: none;
 }
 
 .home-page .rates-bonus {
@@ -2023,6 +2046,39 @@
   margin-top: 12px;
   font-size: 18px;
   line-height: 1.23;
+}
+
+/* Match the 18px e-Ukraine text to the Thin style used in the design. */
+.intro-sub,
+.badge-pill,
+.rates-bonus,
+.home-page .rate-details li,
+.why-card p,
+.teacher-bio,
+.cert-card p,
+.cert-meta li,
+.club-card > p,
+.home-page .challenges-story,
+.home-page .story-perfetto,
+.home-page .club-card > p,
+.home-page .cert-card p,
+.home-page .cert-meta li,
+.home-page .schedule-head p {
+  font-weight: 100;
+}
+
+.feature-pill,
+.rate-card .freq,
+.rates-note,
+.home-page .group-rows li,
+.home-page .group-schedule-value {
+  font-weight: 100;
+}
+
+@media (max-width: 760px) {
+  .home-page .rate-card .price {
+    font-weight: 100;
+  }
 }
 
 .home-page .teacher-photo {
@@ -2219,6 +2275,7 @@
 .home-page .cert-card .btn {
   margin-top: 24px;
   height: 48px;
+  border: 1.5px solid transparent;
   background: var(--accent);
   color: var(--white);
   padding: 12px 24px;
@@ -2323,6 +2380,7 @@
 .home-page .club-card .btn {
   width: auto;
   height: 48px;
+  border: 1.5px solid transparent;
   margin-top: 0;
   padding: 12px 24px;
   background: var(--accent);
@@ -2727,7 +2785,7 @@
   }
 
   .home-page .rate-details {
-    gap: 7px;
+    gap: 8px;
     margin-top: 16px;
   }
 

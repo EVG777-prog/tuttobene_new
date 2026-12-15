@@ -32,6 +32,7 @@ body.payment-body {
   margin: 0;
   color: var(--grey-dark);
   font-size: var(--text-md);
+  font-weight: 100;
   letter-spacing: 0;
   text-align: center;
 }
@@ -43,6 +44,7 @@ body.payment-body {
   gap: 10px;
   cursor: pointer;
   user-select: none;
+  font-weight: 100;
 }
 
 .payment-discount input {
@@ -123,6 +125,7 @@ body.payment-body {
   grid-row: 2;
   color: var(--grey-dark);
   font-size: 16px;
+  font-weight: 100;
   line-height: 1.4;
 }
 
@@ -246,6 +249,7 @@ body.payment-body {
 
   .payment-count {
     font-size: 18px;
+    font-weight: 100;
   }
 
   .payment-sub {
@@ -254,6 +258,7 @@ body.payment-body {
 
   .payment-price {
     font-size: 18px;
+    font-weight: 100;
   }
 
   .payment-button {
