@@ -131,6 +131,10 @@
   color: var(--grey-dark);
   margin-bottom: 6px;
 }
+.booking-field[data-field='experience'] label,
+.booking-field[data-field='format'] label {
+  pointer-events: none;
+}
 .booking-field .req {
   color: var(--main);
 }
@@ -139,7 +143,7 @@
 .booking-select-wrap select {
   height: 46px;
   border: 1px solid transparent;
-  border-radius: 32px;
+  border-radius: 20px;
   background: var(--white);
   padding: 0 14px;
   font-family: inherit;
@@ -161,7 +165,12 @@
   max-width: 400px;
 }
 .booking-select-wrap select {
+  box-sizing: border-box;
   width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  font-family: var(--font-body);
+  color: var(--grey-dark);
 }
 .booking-field input::placeholder {
   color: var(--grey-medium);
@@ -203,6 +212,12 @@
   padding-right: 44px;
   cursor: pointer;
 }
+.booking-select-wrap select:hover {
+  border-color: var(--grey-medium);
+}
+.booking-select-wrap:focus-within .booking-select-icon {
+  color: var(--main);
+}
 .booking-select-icon {
   position: absolute;
   top: 50%;
@@ -212,6 +227,115 @@
   transform: translateY(-50%);
   color: var(--onsurface);
   pointer-events: none;
+}
+.booking-select-wrap.has-custom-select > select {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.booking-select-wrap.has-custom-select > .booking-select-icon {
+  display: none;
+}
+.booking-select-wrap .custom-select {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+.booking-select-wrap .custom-select__button {
+  position: relative;
+  z-index: 101;
+  display: flex;
+  width: 100%;
+  height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: var(--white);
+  color: var(--grey-dark);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.booking-select-wrap .custom-select__button:hover,
+.booking-select-wrap .custom-select.open .custom-select__button {
+  border-width: 1px;
+  border-color: var(--select-accent);
+  box-shadow: none;
+}
+.booking-field.has-error .custom-select__button {
+  border-color: var(--main);
+  box-shadow: 0 0 0 3px rgba(29, 28, 91, 0.12);
+}
+.booking-select-wrap .custom-select__arrow {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  color: var(--onsurface);
+  transition: transform 0.2s ease;
+}
+.booking-select-wrap .custom-select.open .custom-select__arrow {
+  transform: rotate(180deg);
+}
+.booking-select-wrap .custom-select__menu {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 0;
+  z-index: 100;
+  display: none;
+  width: 100%;
+  max-height: min(320px, 45vh);
+  padding: 10px 0 6px;
+  border: 1px solid var(--select-accent);
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+  background: var(--white);
+  box-shadow: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.booking-select-wrap .custom-select.open .custom-select__menu {
+  display: block;
+}
+.booking-select-wrap .custom-select__menu::before {
+  content: '';
+  display: block;
+  height: 1px;
+  margin: 0 22px 8px;
+  background: var(--stroke);
+}
+.booking-select-wrap .custom-select__option {
+  margin: 0 4px;
+  padding: 8px 16px;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--grey-dark);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 100;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.booking-select-wrap .custom-select__option.selected {
+  color: var(--select-accent);
+  font-weight: 600;
+}
+.booking-select-wrap .custom-select__option:hover {
+  background: var(--accent);
+  color: var(--white);
+}
+.booking-select-wrap .custom-select.open .custom-select__button {
+  border-radius: 20px 20px 0 0;
+  border-bottom-color: transparent;
+  box-shadow: none;
 }
 
 .booking-agreement {
@@ -279,6 +403,24 @@
     height: 35px;
     font-size: 16px;
     padding: 0 16px;
+  }
+  .booking-select-wrap select {
+    padding-right: 44px;
+  }
+  .booking-select-wrap .custom-select__button {
+    height: 40px;
+    padding: 8px 16px;
+    border-width: 1px;
+    font-size: 16px;
+  }
+  .booking-select-wrap .custom-select__option {
+    font-size: 16px;
+  }
+  .booking-select-wrap .custom-select__menu {
+    top: calc(100% - 3px);
+    padding-top: 9px;
+    border-width: 1px;
+    border-top: 0;
   }
   .booking-agreement {
     margin-top: 0;

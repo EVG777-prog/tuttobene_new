@@ -242,12 +242,14 @@ body:not(.home-page) .group-rows li {
 }
 
 .custom-select__button {
+  position: relative;
+  z-index: 101;
   width: 100%;
   height: 48px;
   padding: 8px 16px;
-  border: 4px solid var(--white);
-  border-radius: var(--radius-control);
-  background: var(--grey-light);
+  border: 4px solid transparent;
+  border-radius: 28px;
+  background: var(--select-bg);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -261,7 +263,8 @@ body:not(.home-page) .group-rows li {
 
 .custom-select__button:hover,
 .custom-select.open .custom-select__button {
-  border-color: var(--main);
+  border-color: var(--select-accent);
+  box-shadow: none;
 }
 
 .custom-select__arrow {
@@ -286,19 +289,21 @@ body:not(.home-page) .group-rows li {
   top: calc(100% - 4px);
   left: 0;
   width: 100%;
+  max-height: min(320px, 45vh);
   padding: 10px 0 6px;
-  background: var(--grey-light);
+  background: var(--select-bg);
 
-  border: 4px solid var(--main);
+  border: 4px solid var(--select-accent);
   /* Убираем верхнюю границу для плавного слияния с открытой кнопкой */
   border-top: none;
-  border-radius: 0 0 var(--radius-control) var(--radius-control);
+  border-radius: 0 0 28px 28px;
 
   /* Убираем inset-костыли и оставляем только мягкую внешнюю тень */
-  box-shadow: 0 8px 20px rgba(37, 31, 31, 0.06);
+  box-shadow: none;
 
   display: none;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   z-index: 100;
 }
 
@@ -321,7 +326,7 @@ body:not(.home-page) .group-rows li {
   font-size: var(--text-md);
   line-height: 1.4;
   color: var(--grey-dark);
-  border-radius: var(--radius-control);
+  border-radius: 5px;
   background: transparent;
   cursor: pointer;
   transition:
@@ -330,18 +335,19 @@ body:not(.home-page) .group-rows li {
 }
 
 .custom-select__option.selected {
-  color: var(--main);
+  color: var(--select-accent);
+  font-weight: 600;
 }
 
 .custom-select__option:hover {
-  background: var(--main);
+  background: var(--accent);
   color: var(--white);
 }
 
-/* когда dropdown открыт — верхняя часть тоже без нижнего скругления */
 .custom-select.open .custom-select__button {
-  border-radius: var(--radius-control) var(--radius-control) 0 0;
+  border-radius: 28px 28px 0 0;
   border-bottom-color: transparent;
+  box-shadow: none;
 }
 
 /* ================= RESPONSIVE ================= */

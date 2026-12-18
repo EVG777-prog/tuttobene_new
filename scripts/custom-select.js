@@ -1,7 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.select-wrap select').forEach((select) => {
-    createCustomSelect(select);
-  });
+  document
+    .querySelectorAll('.select-wrap select, .booking-select-wrap select')
+    .forEach((select) => {
+      createCustomSelect(select);
+    });
 });
 
 function closeAllCustomSelects(except = null) {
@@ -17,6 +19,7 @@ function closeAllCustomSelects(except = null) {
 function createCustomSelect(select) {
   const wrapper = select.parentElement;
   if (!wrapper) return;
+  wrapper.classList.add('has-custom-select');
 
   const custom = document.createElement('div');
   custom.className = 'custom-select';
@@ -98,6 +101,9 @@ function createCustomSelect(select) {
   });
 
   select.addEventListener('change', syncSelection);
+  select.form?.addEventListener('reset', () => {
+    requestAnimationFrame(syncSelection);
+  });
 
   const observer = new MutationObserver(() => {
     renderOptions();
