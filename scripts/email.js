@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function initTelegramHandlers() {
     document
-      .querySelectorAll('a[aria-label="Telegram"]')
+      .querySelectorAll('a[aria-label^="Telegram"]')
       .forEach((link) => link.addEventListener('click', handleTelegramClick));
   }
 
