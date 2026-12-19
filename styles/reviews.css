@@ -126,6 +126,9 @@ body.home-chrome {
   width: 16px;
   height: 16px;
 }
+.google-badge .stars img {
+  filter: brightness(0) saturate(100%) invert(79%) sepia(98%) saturate(1874%) hue-rotate(2deg) brightness(104%) contrast(103%);
+}
 .google-badge .count {
   font-size: var(--text-lg);
   font-weight: 100;
@@ -219,9 +222,6 @@ body.home-chrome {
     width: fit-content;
     justify-content: flex-start;
     gap: 2px;
-  }
-  .google-badge .stars img {
-    filter: brightness(0) saturate(100%) invert(83%) sepia(96%) saturate(1455%) hue-rotate(2deg) brightness(105%) contrast(102%);
   }
   .google-badge .count {
     font-size: 16px;
